@@ -136,6 +136,10 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 .promo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .social { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .social a { color: var(--fg); }
+.yt { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 22px; border-radius: 999px; background: #dc2626; color: #fff; font-weight: 800; text-decoration: none; }
+.yt:hover { background: #b91c1c; }
+.yt:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.yt::before { content: ""; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; }
 
 /* ---- الدعم ---- */
 .support { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
@@ -196,7 +200,8 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   <div class="wrap">
     <div class="eyebrow">فيديو دقيقتين</div>
     <h2>شوف البرنامج وهو شغال</h2>
-    <div class="promo"><iframe src="https://www.youtube-nocookie.com/embed/Ub9qcP49kco?rel=0" title="فيديو تعريفي: تيك أواي وصالة ودليفري ومصروفات وتقفيل وردية" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="promo"><iframe src="https://www.youtube-nocookie.com/embed/0bpg5vzPaFA?rel=0" title="فيديو تعريفي: تيك أواي وصالة ودليفري ومصروفات وتقفيل وردية" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <a class="yt" href="https://youtu.be/0bpg5vzPaFA" target="_blank" rel="noopener">شوفه على يوتيوب</a>
   </div>
 </section>
 
@@ -246,7 +251,7 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
     <h2>اتعلّم البرنامج في دقايق</h2>
     <div class="videos">
       <!-- لما الفيديو يترفع على يوتيوب: حط اللينك في href وامسح class="soon" -->
-      <a class="video" href="https://youtu.be/Ub9qcP49kco" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>جولة في البرنامج</strong><small>دقيقتين</small></a>
+      <a class="video" href="https://youtu.be/0bpg5vzPaFA" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>جولة في البرنامج</strong><small>دقيقتين</small></a>
       <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>تسطيب البرنامج</strong><small>دقيقتين</small></a>
       <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>فتح وردية وأول فاتورة</strong><small>دقيقتين</small></a>
       <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>إضافة الأصناف والأسعار</strong><small>3 دقايق</small></a>
