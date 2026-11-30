@@ -37,6 +37,7 @@ input { font: inherit; }
 .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
 .pill.on { background: rgba(34,197,94,.15); color: var(--green); }
 .pill.off { background: rgba(148,163,184,.15); color: var(--muted); }
+.pill.bad { background: rgba(248,113,113,.15); color: var(--red); }
 .warn { background: rgba(251,191,36,.12); color: var(--gold); border: 1px solid rgba(251,191,36,.35); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; }
 .err { color: var(--red); min-height: 22px; font-size: 14px; margin-top: 8px; }
 .field { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--fg); border-radius: 12px; padding: 14px; font-size: 17px; margin-top: 6px; }
@@ -64,6 +65,11 @@ input { font: inherit; }
 .sheet { background: var(--panel); width: 100%; max-width: 560px; border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
 .sheet h3 { margin: 0 0 4px; }
 .status-0 { color: var(--gold); } .status-1 { color: var(--green); } .status-2 { color: var(--red); }
+.sec { color: var(--sky); font-weight: 700; font-size: 15px; margin: 16px 0 2px; padding-top: 10px; border-top: 2px solid var(--line); }
+.row.total b, .row.total span { font-weight: 800; }
+.row.grand { font-size: 19px; }
+.row .sub { color: var(--muted); font-size: 12px; display: block; }
+.neg { color: var(--red); } .pos { color: var(--green); }
 .refresh { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: 8px 12px; margin-inline-start: auto; }
 </style>
 </head>
@@ -109,6 +115,7 @@ input { font: inherit; }
         <div class="mini"><span class="label">المصروفات</span><b id="expenses">0</b></div>
         <div class="mini"><span class="label">لسه ما اتحصّلش</span><b id="pending">0</b></div>
       </div>
+      <button id="btnOpenReport" class="btn" style="padding:12px;font-size:16px">📄 تقرير الوردية كامل</button>
     </div>
   </div>
   <div class="card" id="detailsCard">
@@ -128,10 +135,20 @@ input { font: inherit; }
     <div id="top5"></div>
     <button id="btnAllSold" class="btn ghost" style="margin-top:10px;padding:11px;font-size:15px">كل الأصناف اللي اتباعت</button>
   </div>
+  <div class="card" id="lastCard">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="label">آخر وردية اتقفلت</span><span id="lastPill" class="pill off">—</span>
+    </div>
+    <div class="label" id="lastInfo" style="margin-top:6px"></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="mini"><span class="label">المبيعات</span><b id="lastSales">—</b></div>
+      <div class="mini"><span class="label">الموجود في الدرج</span><b id="lastCounted">—</b></div>
+    </div>
+    <button id="btnLastReport" class="btn ghost" style="padding:12px;font-size:16px">📄 تقرير القفل كامل</button>
+  </div>
   <div class="card">
     <div class="row"><span>مبيعات النهارده كلها</span><b id="todaySales">0</b></div>
     <div class="row"><span>فواتير النهارده</span><b id="todayInvoices">0</b></div>
-    <div class="row"><span>آخر وردية اتقفلت</span><b id="lastClosed">—</b></div>
   </div>
 </main>
 
@@ -165,6 +182,16 @@ input { font: inherit; }
     <div class="label" id="soldTotal" style="margin-bottom:8px"></div>
     <div id="soldAll"></div>
     <button id="btnSoldClose" class="btn ghost">رجوع</button>
+  </div>
+</div>
+
+<!-- ================= تقرير الوردية (زي شاشة التقفيل) ================= -->
+<div id="repSheet" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+  <div class="sheet" style="max-height:92vh;overflow:auto">
+    <h3 id="repTitle">تقرير الوردية</h3>
+    <div class="label" id="repSub" style="margin-bottom:6px"></div>
+    <div id="repBody"></div>
+    <button id="btnRepClose" class="btn ghost">رجوع</button>
   </div>
 </div>
 
@@ -277,8 +304,8 @@ function render() {
   const t = d.today || {};
   $('todaySales').textContent = money(t.sales);
   $('todayInvoices').textContent = t.invoices ?? 0;
-  const lc = d.last_closed;
-  $('lastClosed').textContent = lc ? `رقم ${lc.no} · ${ago(lc.closed_at)}` + (lc.expected != null && lc.counted != null ? ` · الفرق ${money(lc.counted - lc.expected)}` : '') : '—';
+  renderLast(d.last_closed);
+  $('btnOpenReport').classList.toggle('hidden', !(s.open && s.report));
   renderSold(s);
   renderItems();
   renderChanges();
@@ -288,8 +315,130 @@ function soldRow(x, rank) {
   return `<div class="row"><span>${rank ? `<b style="color:var(--sky)">${rank}.</b> ` : ""}${esc(x.name)}<small class="label" style="display:block">${esc(x.group)}</small></span>` +
          `<span style="text-align:left"><b>${money(x.qty)}</b><small class="label" style="display:block">${money(x.value)} ج</small></span></div>`;
 }
+// ---------------- آخر وردية اتقفلت ----------------
+function diffText(diff) {
+  if (Math.abs(diff) < 0.005) return { t: 'الدرج مظبوط ✓', c: 'pos' };
+  return diff < 0 ? { t: `عجز ${money(-diff)}`, c: 'neg' } : { t: `زيادة ${money(diff)}`, c: 'pos' };
+}
+function renderLast(lc) {
+  $('lastCard').classList.toggle('hidden', !lc);
+  if (!lc) return;
+  const r = lc.report || {};
+  const has = lc.expected != null && lc.counted != null;
+  const dt = has ? diffText(lc.counted - lc.expected) : null;
+  $('lastPill').className = 'pill ' + (dt ? (dt.c === 'neg' ? 'bad' : 'on') : 'off');
+  $('lastPill').textContent = dt ? dt.t : `رقم ${lc.no}`;
+  $('lastInfo').textContent = `رقم ${lc.no} · اتقفلت ${ago(lc.closed_at) || ''}` + (r.closed_by ? ` · قفلها ${r.closed_by}` : '');
+  $('lastSales').textContent = r.total != null ? money(r.total) : '—';
+  $('lastCounted').textContent = lc.counted != null ? money(lc.counted) : '—';
+  $('btnLastReport').classList.toggle('hidden', !lc.report);
+}
+
+// ---------------- التقرير الكامل (نفس ترتيب تقرير القفل المطبوع) ----------------
+function fmtTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso), h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+  return `${d.getDate()}/${d.getMonth() + 1}  ${h % 12 || 12}:${m} ${h < 12 ? 'ص' : 'م'}`;
+}
+function buildReport(r) {
+  const row = (k, v, cls = '', sub = '') => `<div class="row ${cls}"><span>${esc(k)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><b>${typeof v === 'number' ? money(v) : esc(v ?? '—')}</b></div>`;
+  const sec = t => `<div class="sec">${esc(t)}</div>`;
+  const list = a => (a || []).map(x => row(x.name, x.amount)).join('');
+  let h = '';
+  h += row('رقم الوردية', String(r.no), 'total');
+  h += row('الفتح', fmtTime(r.opened_at)) + row('فتحها', r.opened_by);
+  if (r.final) h += row('القفل', fmtTime(r.closed_at)) + row('قفلها', r.closed_by);
+
+  h += sec('المبيعات');
+  h += row('عدد الفواتير', String(r.invoices ?? 0));
+  h += row(`صالة (${r.dinein_count ?? 0} فاتورة)`, r.dinein);
+  h += row(`تيك أواي (${r.takeaway_count ?? 0} فاتورة)`, r.takeaway);
+  h += row(`دليفري (${r.delivery_count ?? 0} فاتورة)`, r.delivery);
+  h += row('= إجمالي المبيعات', r.total, 'total');
+  h += row('منها خدمة', r.service) + row('منها ضريبة', r.tax) + row('خصومات', r.discounts);
+
+  h += sec('طرق الدفع');
+  h += (r.methods && r.methods.length) ? list(r.methods) : '<div class="row"><span class="label">مفيش دفعات</span></div>';
+
+  if (r.voided_count > 0 || r.voided_items > 0) {
+    h += sec('الملغي');
+    h += row('فواتير ملغية', `${r.voided_count}  (${money(r.voided)})`);
+    h += row('أصناف ملغية بعد المطبخ', String(r.voided_items));
+  }
+  if (r.returns_count > 0) {
+    h += sec('المرتجعات') + list(r.returns_by);
+    h += row(`= الإجمالي (${r.returns_count} مرتجع)`, r.returns, 'total');
+    h += row('صافي المبيعات', r.net, 'total');
+  }
+  if (r.expenses_count > 0 || r.voided_expenses > 0) {
+    h += sec('المصروفات') + list(r.expenses_by);
+    h += row(`= الإجمالي (${r.expenses_count} إذن)`, r.expenses, 'total');
+    if (r.voided_expenses > 0) h += row('أذونات ملغية', String(r.voided_expenses));
+  }
+  if (r.advances_count > 0) {
+    h += sec('السلف') + list(r.advances_by);
+    h += row(`= الإجمالي (${r.advances_count} سلفة)`, r.advances, 'total');
+  }
+
+  h += sec('الدرج');
+  h += row('رصيد البداية', r.opening_cash) + row('+ مبيعات كاش', r.cash_sales) + row('- مصروفات', r.expenses);
+  if (r.advances > 0) h += row('- سلف', r.advances);
+  if (r.cash_returns > 0) h += row('- مرتجعات كاش', r.cash_returns);
+  h += row('= النقدية في الدرج', r.drawer, 'total');
+
+  h += sec('تحت التحصيل');
+  h += row('طاولات مفتوحة', r.open_tables) + row('فواتير معلّقة', r.held) + row('دليفري مع الطيارين', r.with_drivers);
+  h += row('= إجمالي التحصيل', r.pending, 'total');
+  h += sec('') + row('الإجمالي الكلي', r.grand, 'total grand');
+
+  if (r.final && r.counted != null) {
+    const dt = diffText(r.counted - r.expected);
+    h += sec('الجرد');
+    h += row('المفروض في الدرج', r.expected) + row('الموجود فعلًا', r.counted, 'total');
+    h += `<div class="row total grand"><span class="${dt.c}">${dt.t.split(' ')[0]}</span><b class="${dt.c}">${Math.abs(r.counted - r.expected) < 0.005 ? '0' : money(Math.abs(r.counted - r.expected))}</b></div>`;
+    if (r.count_details) {
+      for (const part of String(r.count_details).split('·')) {
+        const b = part.trim().split('×'); const den = Number(b[0]), cnt = Number(b[1]);
+        if (b.length === 2 && isFinite(den) && isFinite(cnt)) h += row(`${den} × ${cnt}`, den * cnt);
+      }
+    }
+    if (r.notes) h += row('ملاحظات', r.notes);
+  }
+
+  if (r.attendance && r.attendance.length) {
+    h += sec(`الحضور (${r.staff} موظف)`);
+    h += r.attendance.map(a => row(a.name, a.worked, '', `من ${a.in}` + (a.out ? ` لـ ${a.out}` : ' (لسه موجود)'))).join('');
+  }
+
+  const items = r.items || [];
+  if (items.length) {
+    h += sec('الأصناف المباعة');
+    let g = null;
+    for (const x of items) {
+      if (x.group !== g) { h += `<div class="group" style="margin:10px 0 2px">${esc(x.group)}</div>`; g = x.group; }
+      h += row(`${money(x.qty)} × ${x.name}`, x.value);
+    }
+    const q = items.reduce((a, x) => a + Number(x.qty), 0), v = items.reduce((a, x) => a + Number(x.value), 0);
+    h += row(`= الإجمالي (${money(q)} صنف)`, v, 'total');
+  }
+  return h;
+}
+function openReport(r) {
+  if (!r) return;
+  $('repTitle').textContent = r.final ? `تقرير القفل · وردية ${r.no}` : `تقرير الوردية المفتوحة · رقم ${r.no}`;
+  $('repSub').textContent = r.final ? 'زي تقرير القفل المطبوع بالظبط' : 'لحد آخر تحديث من المحل';
+  $('repBody').innerHTML = buildReport(r);
+  $('repSheet').classList.remove('hidden');
+  $('repSheet').querySelector('.sheet').scrollTop = 0;
+}
+$('btnOpenReport').onclick = () => openReport(data?.data?.shift?.report);
+$('btnLastReport').onclick = () => openReport(data?.data?.last_closed?.report);
+$('btnRepClose').onclick = () => $('repSheet').classList.add('hidden');
+$('repSheet').addEventListener('click', e => { if (e.target.id === 'repSheet') $('repSheet').classList.add('hidden'); });
+
 function renderSold(s) {
-  const sold = (s && s.open && s.sold) || [];
+  const raw = (s && s.open && ((s.report && s.report.items) || s.sold)) || [];
+  const sold = [...raw].sort((a, b) => b.qty - a.qty || b.value - a.value);
   $("soldCard").classList.toggle("hidden", sold.length === 0);
   $("top5").innerHTML = sold.slice(0, 5).map((x, i) => soldRow(x, i + 1)).join("");
   $("btnAllSold").classList.toggle("hidden", sold.length <= 5);
@@ -374,8 +523,22 @@ function demoRpc(name, args) {
     shift: { open: true, no: 12, opened_at: iso(260), by: 'أحمد', sales: 4830.5, invoices: 61, dinein: 2950, takeaway: 1210.5, delivery: 670,
              discounts: 50, voided: 45, expenses: 150, returns: 0, advances: 100, opening_cash: 500, drawer: 4380.5, pending: 640, open_orders: 4,
              methods: [{ name: 'كاش', amount: 4210.5 }, { name: 'فيزا', amount: 620 }],
-             sold: [['قهوة تركي','مشروبات ساخنة',38,1330],['شاورما فراخ','ساندوتشات',22,1870],['كابتشينو','مشروبات ساخنة',19,1045],['ليمون نعناع','مشروبات باردة',15,600],['بيتزا مارجريتا','بيتزا',9,1350],['شاي','مشروبات ساخنة',8,160],['برجر لحمة','ساندوتشات',4,480]].map(x => ({ name: x[0], group: x[1], qty: x[2], value: x[3] })) },
-    today: { sales: 7120, invoices: 93 }, last_closed: { no: 11, closed_at: iso(300), expected: 2290, counted: 2285 }, items: D.items } };
+             report: demoReport(false, 12, iso(260), null) },
+    today: { sales: 7120, invoices: 93 }, last_closed: { no: 11, closed_at: iso(300), expected: 2290, counted: 2285, report: demoReport(true, 11, iso(780), iso(300)) }, items: D.items } };
+}
+function demoReport(final, no, opened, closed) {
+  const items = [['مشروبات ساخنة','قهوة تركي',38,1330],['مشروبات ساخنة','كابتشينو',19,1045],['مشروبات ساخنة','شاي',8,160],['مشروبات باردة','ليمون نعناع',15,600],
+                 ['ساندوتشات','شاورما فراخ',22,1870],['ساندوتشات','برجر لحمة',4,480],['بيتزا','بيتزا مارجريتا',9,1350]].map(x => ({ group: x[0], name: x[1], qty: x[2], value: x[3] }));
+  const r = { final, no, opened_at: opened, opened_by: 'أحمد', closed_at: closed, closed_by: final ? 'محمود' : null,
+    invoices: 61, dinein: 2950, dinein_count: 34, takeaway: 1210.5, takeaway_count: 18, delivery: 670, delivery_count: 9, total: 4830.5, service: 120, tax: 0, discounts: 50,
+    methods: [{ name: 'كاش', amount: 4210.5 }, { name: 'فيزا', amount: 620 }], voided_count: 1, voided: 45, voided_items: 2,
+    returns_count: 1, returns: 60, returns_by: [{ name: 'كاش', amount: 60 }], net: 4770.5,
+    expenses_count: 2, expenses: 150, expenses_by: [{ name: 'خضار', amount: 100 }, { name: 'نظافة', amount: 50 }], voided_expenses: 0,
+    advances_count: 1, advances: 100, advances_by: [{ name: 'كريم', amount: 100 }],
+    opening_cash: 500, cash_sales: 4210.5, cash_returns: 60, drawer: 4400.5, open_tables: 420, held: 0, with_drivers: 220, pending: 640, grand: 5040.5,
+    items, staff: 3, attendance: [{ name: 'أحمد', worked: '4:20', in: '10:00 ص', out: null }, { name: 'كريم', worked: '4:05', in: '10:15 ص', out: null }, { name: 'سارة', worked: '2:00', in: '12:20 م', out: '2:20 م' }] };
+  if (final) Object.assign(r, { expected: 2290, counted: 2285, count_details: '200×10 · 100×2 · 50×1 · 20×1 · 10×1 · 5×1', notes: 'الفرق في الفكة' });
+  return r;
 }
 
 if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
