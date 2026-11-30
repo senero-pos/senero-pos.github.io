@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SENERO">
+<title>SENERO POS · صاحب المحل</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root { --bg:#0b1220; --panel:#111a2e; --card:#16213a; --line:#24314d; --fg:#f1f5f9; --muted:#94a3b8;
+        --blue:#2563eb; --sky:#38bdf8; --green:#22c55e; --gold:#fbbf24; --red:#f87171; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Segoe UI", Tahoma, system-ui, sans-serif; }
+body { min-height: 100vh; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.wrap { max-width: 560px; margin: 0 auto; padding: 16px; }
+.hidden { display: none !important; }
+button { font: inherit; cursor: pointer; }
+input { font: inherit; }
+.top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; max-width: 560px; margin: 0 auto; }
+.logo { width: 40px; height: 40px; border-radius: 10px; }
+.top h1 { font-size: 18px; margin: 0; }
+.top small { color: var(--muted); display: block; font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.big { font-size: 38px; font-weight: 800; letter-spacing: .5px; }
+.label { color: var(--muted); font-size: 14px; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row b { font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini { background: var(--panel); border-radius: 12px; padding: 12px; }
+.mini b { display: block; font-size: 20px; margin-top: 4px; }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.pill.on { background: rgba(34,197,94,.15); color: var(--green); }
+.pill.off { background: rgba(148,163,184,.15); color: var(--muted); }
+.warn { background: rgba(251,191,36,.12); color: var(--gold); border: 1px solid rgba(251,191,36,.35); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; }
+.err { color: var(--red); min-height: 22px; font-size: 14px; margin-top: 8px; }
+.field { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--fg); border-radius: 12px; padding: 14px; font-size: 17px; margin-top: 6px; }
+.field:focus { outline: 2px solid var(--sky); }
+.btn { width: 100%; border: 0; border-radius: 12px; padding: 15px; font-size: 18px; font-weight: 700; color: #fff; background: var(--blue); margin-top: 14px; }
+.btn.green { background: #16a34a; }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+.btn:disabled { opacity: .55; }
+.login { padding-top: 8vh; }
+.login .logo { width: 84px; height: 84px; border-radius: 20px; display: block; margin: 0 auto 14px; }
+.login h2 { text-align: center; margin: 0 0 4px; }
+.login p { text-align: center; color: var(--muted); margin: 0 0 22px; }
+.nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line);
+       display: flex; padding-bottom: env(safe-area-inset-bottom); }
+.nav button { flex: 1; background: none; border: 0; color: var(--muted); padding: 12px 4px 14px; font-size: 14px; font-weight: 700; }
+.nav button.active { color: var(--sky); }
+.nav span { display: block; font-size: 22px; line-height: 1; margin-bottom: 4px; }
+.search { position: sticky; top: 0; background: var(--bg); padding: 8px 0 10px; z-index: 2; }
+.group { color: var(--sky); font-weight: 700; font-size: 14px; margin: 14px 4px 6px; }
+.item { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: right;
+        background: var(--card); border: 1px solid var(--line); color: var(--fg); border-radius: 12px; padding: 14px; margin-bottom: 8px; }
+.item .price { font-weight: 800; font-size: 18px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.item small { color: var(--muted); display: block; font-size: 12px; margin-top: 2px; }
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet { background: var(--panel); width: 100%; max-width: 560px; border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+.sheet h3 { margin: 0 0 4px; }
+.status-0 { color: var(--gold); } .status-1 { color: var(--green); } .status-2 { color: var(--red); }
+.refresh { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: 8px 12px; margin-inline-start: auto; }
+</style>
+</head>
+<body>
+
+<!-- ================= الدخول ================= -->
+<section id="vLogin" class="wrap login hidden">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <h2>SENERO POS</h2>
+  <p>تابع محلك وغيّر الأسعار من الموبايل</p>
+  <div class="card">
+    <label class="label" for="email">الإيميل</label>
+    <input id="email" class="field" type="email" autocomplete="username" inputmode="email" dir="ltr" placeholder="name@gmail.com">
+    <label class="label" for="pass" style="display:block;margin-top:14px">الباسورد</label>
+    <input id="pass" class="field" type="password" autocomplete="current-password" dir="ltr">
+    <button id="btnLogin" class="btn">دخول</button>
+    <div id="loginErr" class="err" role="alert"></div>
+  </div>
+  <p style="font-size:14px">نسيت الباسورد؟ كلّمنا واتساب <a href="https://wa.me/201205988194" style="color:var(--green)">01205988194</a></p>
+</section>
+
+<!-- ================= الشريط اللي فوق ================= -->
+<header id="top" class="top hidden">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <div><h1 id="shopName">محلي</h1><small id="updated">—</small></div>
+  <button class="refresh" id="btnRefresh" aria-label="تحديث">تحديث ↻</button>
+</header>
+
+<!-- ================= النهارده ================= -->
+<main id="vToday" class="wrap hidden">
+  <div id="staleWarn" class="warn hidden"></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="label">الوردية</span><span id="shiftPill" class="pill off">—</span>
+    </div>
+    <div id="shiftBlock">
+      <div class="label" style="margin-top:12px">المبيعات لحد دلوقتي</div>
+      <div class="big" id="sales">0</div>
+      <div class="label" id="shiftInfo"></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="mini"><span class="label">المفروض في الدرج</span><b id="drawer">0</b></div>
+        <div class="mini"><span class="label">الفواتير</span><b id="invoices">0</b></div>
+        <div class="mini"><span class="label">المصروفات</span><b id="expenses">0</b></div>
+        <div class="mini"><span class="label">لسه ما اتحصّلش</span><b id="pending">0</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="detailsCard">
+    <div class="row"><span>صالة</span><b id="dinein">0</b></div>
+    <div class="row"><span>تيك أواي</span><b id="takeaway">0</b></div>
+    <div class="row"><span>دليفري</span><b id="delivery">0</b></div>
+    <div id="methods"></div>
+    <div class="row"><span>الخصومات</span><b id="discounts">0</b></div>
+    <div class="row"><span>الملغي</span><b id="voided">0</b></div>
+    <div class="row"><span>المرتجعات</span><b id="returns">0</b></div>
+    <div class="row"><span>السلف</span><b id="advances">0</b></div>
+  </div>
+  <div class="card">
+    <div class="row"><span>مبيعات النهارده كلها</span><b id="todaySales">0</b></div>
+    <div class="row"><span>فواتير النهارده</span><b id="todayInvoices">0</b></div>
+    <div class="row"><span>آخر وردية اتقفلت</span><b id="lastClosed">—</b></div>
+  </div>
+</main>
+
+<!-- ================= الأصناف ================= -->
+<main id="vItems" class="wrap hidden">
+  <div class="search"><input id="q" class="field" type="search" placeholder="دوّر على صنف..." style="margin:0"></div>
+  <div id="itemsList"></div>
+  <div class="card" id="changesCard">
+    <div class="label" style="margin-bottom:6px">آخر تغييرات الأسعار</div>
+    <div id="changes"></div>
+  </div>
+</main>
+
+<!-- ================= تغيير السعر ================= -->
+<div id="sheet" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h3 id="sheetTitle">—</h3>
+    <div class="label" id="sheetOld"></div>
+    <input id="newPrice" class="field" type="number" inputmode="decimal" min="0" step="0.5" dir="ltr" style="font-size:28px;text-align:center">
+    <div class="label" style="margin-top:8px">ده سعر الصالة. البرنامج في المحل هيغيّره خلال دقيقة.</div>
+    <button id="btnSave" class="btn green">غيّر السعر</button>
+    <button id="btnCancel" class="btn ghost">رجوع</button>
+    <div id="sheetErr" class="err" role="alert"></div>
+  </div>
+</div>
+
+<!-- ================= تحت ================= -->
+<nav id="nav" class="nav hidden">
+  <button data-v="vToday" class="active"><span>📊</span>النهارده</button>
+  <button data-v="vItems"><span>🍽️</span>الأصناف</button>
+  <button id="btnLogout"><span>🚪</span>خروج</button>
+</nav>
+
+<script>
+const API = 'https://uicgicmyjnbfmpojqvhq.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_AElQjuUpeEsiDQv0zqRYdw_RNce7Ii6';
+const DEMO = new URLSearchParams(location.search).has('demo');
+const $ = id => document.getElementById(id);
+const money = v => (v == null ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+let token = localStorage.getItem('senero_token');
+let data = null, timer = null, editing = null;
+
+async function rpc(name, args) {
+  if (DEMO) return demoRpc(name, args);
+  const r = await fetch(API + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  if (!r.ok) throw new Error('server ' + r.status);
+  return r.json();
+}
+
+function show(view) {
+  for (const v of ['vLogin', 'vToday', 'vItems']) $(v).classList.toggle('hidden', v !== view);
+  const inside = view !== 'vLogin';
+  $('top').classList.toggle('hidden', !inside);
+  $('nav').classList.toggle('hidden', !inside);
+  document.querySelectorAll('.nav button[data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === view));
+  window.scrollTo(0, 0);
+}
+
+// ---------------- الدخول ----------------
+$('btnLogin').onclick = async () => {
+  const email = $('email').value.trim(), pass = $('pass').value;
+  $('loginErr').textContent = '';
+  if (!email || !pass) { $('loginErr').textContent = 'اكتب الإيميل والباسورد.'; return; }
+  $('btnLogin').disabled = true; $('btnLogin').textContent = 'بيدخل...';
+  try {
+    const r = await rpc('owner_login', { p_email: email, p_pass: pass });
+    if (!r.ok) { $('loginErr').textContent = 'الإيميل أو الباسورد غلط.'; return; }
+    token = r.token; localStorage.setItem('senero_token', token);
+    $('pass').value = '';
+    await load(true);
+  } catch (e) {
+    $('loginErr').textContent = 'مفيش اتصال بالنت. جرّب تاني.';
+  } finally {
+    $('btnLogin').disabled = false; $('btnLogin').textContent = 'دخول';
+  }
+};
+$('pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
+$('email').addEventListener('input', () => $('loginErr').textContent = '');
+$('pass').addEventListener('input', () => $('loginErr').textContent = '');
+
+$('btnLogout').onclick = async () => {
+  if (!confirm('تخرج من الحساب على الموبايل ده؟')) return;
+  try { await rpc('owner_logout', { p_token: token }); } catch (e) {}
+  token = null; localStorage.removeItem('senero_token'); clearInterval(timer);
+  show('vLogin');
+};
+
+// ---------------- البيانات ----------------
+async function load(first) {
+  if (!token) { show('vLogin'); return; }
+  try {
+    const r = await rpc('owner_dashboard', { p_token: token });
+    if (!r.ok) { token = null; localStorage.removeItem('senero_token'); show('vLogin'); return; }
+    data = r;
+    render();
+    if (first) { show('vToday'); clearInterval(timer); timer = setInterval(() => load(false), 60000); }
+  } catch (e) {
+    $('updated').textContent = 'مفيش نت دلوقتي';
+    if (first) show('vLogin');
+  }
+}
+$('btnRefresh').onclick = () => load(false);
+
+function ago(iso) {
+  if (!iso) return null;
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return m < 1 ? 'دلوقتي' : m < 60 ? `من ${m} دقيقة` : m < 1440 ? `من ${Math.round(m / 60)} ساعة` : `من ${Math.round(m / 1440)} يوم`;
+}
+
+function render() {
+  const d = data.data || {};
+  $('shopName').textContent = data.name || d.restaurant || 'محلي';
+  const a = ago(data.updated_at);
+  $('updated').textContent = a ? 'آخر تحديث من المحل ' + a : 'البرنامج لسه ما بعتش بيانات';
+  const stale = !data.updated_at || (Date.now() - new Date(data.updated_at).getTime()) > 15 * 60000;
+  $('staleWarn').classList.toggle('hidden', !stale);
+  $('staleWarn').textContent = data.updated_at
+    ? '⚠ البرنامج في المحل ما بعتش أرقام من أكتر من ربع ساعة (ممكن الجهاز مقفول أو مفيش نت).'
+    : '⚠ لسه مفيش أرقام: أول ما البرنامج في المحل يتفتح على النت هتظهر هنا.';
+
+  const s = d.shift || {};
+  $('shiftPill').className = 'pill ' + (s.open ? 'on' : 'off');
+  $('shiftPill').textContent = s.open ? `● مفتوحة · رقم ${s.no}` : 'مقفولة';
+  $('shiftBlock').classList.toggle('hidden', !s.open);
+  $('detailsCard').classList.toggle('hidden', !s.open);
+  if (s.open) {
+    $('sales').textContent = money(s.sales);
+    $('shiftInfo').textContent = `فتحها ${s.by || ''} ${ago(s.opened_at) || ''}`;
+    for (const k of ['drawer', 'invoices', 'expenses', 'pending', 'dinein', 'takeaway', 'delivery', 'discounts', 'voided', 'returns', 'advances'])
+      $(k).textContent = k === 'invoices' ? (s[k] ?? 0) : money(s[k]);
+    $('methods').innerHTML = (s.methods || []).map(m => `<div class="row"><span>دفع ${esc(m.name)}</span><b>${money(m.amount)}</b></div>`).join('');
+  }
+  const t = d.today || {};
+  $('todaySales').textContent = money(t.sales);
+  $('todayInvoices').textContent = t.invoices ?? 0;
+  const lc = d.last_closed;
+  $('lastClosed').textContent = lc ? `رقم ${lc.no} · ${ago(lc.closed_at)}` + (lc.expected != null && lc.counted != null ? ` · الفرق ${money(lc.counted - lc.expected)}` : '') : '—';
+  renderItems();
+  renderChanges();
+}
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function renderItems() {
+  const items = (data && data.data && data.data.items) || [];
+  const q = $('q').value.trim();
+  const list = q ? items.filter(i => i.name.includes(q) || String(i.code) === q || (i.group || '').includes(q)) : items;
+  const pendingIds = new Set((data.changes || []).filter(c => c.status === 0).map(c => c.item_name));
+  let html = '', last = null;
+  for (const i of list) {
+    if (i.group !== last) { html += `<div class="group">${esc(i.group)}</div>`; last = i.group; }
+    const extra = [i.takeaway != null && i.takeaway !== i.price ? `تيك أواي ${money(i.takeaway)}` : '', i.delivery != null && i.delivery !== i.price ? `دليفري ${money(i.delivery)}` : '',
+                   i.sold_out ? 'خلص النهارده' : '', pendingIds.has(i.name) ? 'تغيير سعر مستني' : ''].filter(Boolean).join(' · ');
+    html += `<button class="item" data-id="${i.id}"><span>${esc(i.name)}${extra ? `<small>${esc(extra)}</small>` : ''}</span><span class="price">${money(i.price)}</span></button>`;
+  }
+  $('itemsList').innerHTML = html || '<div class="label" style="padding:20px;text-align:center">مفيش أصناف</div>';
+}
+$('q').addEventListener('input', renderItems);
+$('itemsList').addEventListener('click', e => {
+  const b = e.target.closest('.item'); if (!b) return;
+  editing = data.data.items.find(i => i.id === Number(b.dataset.id));
+  $('sheetTitle').textContent = editing.name;
+  $('sheetOld').textContent = 'السعر دلوقتي: ' + money(editing.price);
+  $('newPrice').value = editing.price;
+  $('sheetErr').textContent = '';
+  $('sheet').classList.remove('hidden');
+  setTimeout(() => $('newPrice').select(), 50);
+});
+$('btnCancel').onclick = () => $('sheet').classList.add('hidden');
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('sheet').classList.add('hidden'); });
+$('newPrice').addEventListener('input', () => $('sheetErr').textContent = '');
+$('btnSave').onclick = async () => {
+  const v = Number($('newPrice').value);
+  if ($('newPrice').value === '' || !isFinite(v) || v < 0 || v > 100000) { $('sheetErr').textContent = 'اكتب سعر صحيح.'; return; }
+  if (v === Number(editing.price)) { $('sheetErr').textContent = 'ده نفس السعر الحالي.'; return; }
+  $('btnSave').disabled = true;
+  try {
+    const r = await rpc('owner_set_price', { p_token: token, p_item_id: editing.id, p_price: v });
+    if (!r.ok) { $('sheetErr').textContent = r.error === 'login' ? 'الدخول انتهى. ادخل تاني.' : 'مقدرتش أغيّر السعر.'; return; }
+    $('sheet').classList.add('hidden');
+    await load(false);
+  } catch (e) {
+    $('sheetErr').textContent = 'مفيش اتصال بالنت.';
+  } finally { $('btnSave').disabled = false; }
+};
+
+function renderChanges() {
+  const ch = (data && data.changes) || [];
+  $('changesCard').classList.toggle('hidden', ch.length === 0);
+  const st = ['مستني البرنامج', 'اتطبّق ✓', 'ما اتطبّقش'];
+  $('changes').innerHTML = ch.slice(0, 10).map(c =>
+    `<div class="row"><span>${esc(c.item_name)}<small class="label" style="display:block">من ${money(c.old_price)} لـ ${money(c.new_price)} · ${ago(c.created_at)}</small></span>` +
+    `<b class="status-${c.status}">${st[c.status] || ''}</b></div>`).join('');
+}
+
+document.querySelectorAll('.nav button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+
+// ---------------- بيانات تجربة (?demo) للعرض بس ----------------
+function demoRpc(name, args) {
+  const now = new Date();
+  const iso = m => new Date(now.getTime() - m * 60000).toISOString();
+  window._demo = window._demo || { changes: [{ id: 2, item_name: 'قهوة تركي', old_price: 30, new_price: 35, status: 1, created_at: iso(90) }],
+    items: [['مشروبات ساخنة', 'قهوة تركي', 35], ['مشروبات ساخنة', 'كابتشينو', 55], ['مشروبات ساخنة', 'شاي', 20], ['مشروبات باردة', 'عصير مانجا', 45],
+            ['مشروبات باردة', 'ليمون نعناع', 40], ['ساندوتشات', 'شاورما فراخ', 85], ['ساندوتشات', 'برجر لحمة', 120], ['بيتزا', 'بيتزا مارجريتا', 150]]
+      .map((x, i) => ({ id: i + 1, code: String(i + 1), group: x[0], name: x[1], price: x[2], takeaway: null, delivery: null, sold_out: i === 2 })) };
+  const D = window._demo;
+  if (name === 'owner_login') return { ok: args.p_pass === 'demo1234', token: 'demo', code: '278869', name: 'كافيه النيل' };
+  if (name === 'owner_logout') return { ok: true };
+  if (name === 'owner_set_price') { const it = D.items.find(i => i.id === args.p_item_id);
+    D.changes.unshift({ id: Date.now(), item_name: it.name, old_price: it.price, new_price: args.p_price, status: 0, created_at: now.toISOString() }); return { ok: true }; }
+  return { ok: true, code: '278869', name: 'كافيه النيل', updated_at: iso(2), changes: D.changes, data: {
+    shift: { open: true, no: 12, opened_at: iso(260), by: 'أحمد', sales: 4830.5, invoices: 61, dinein: 2950, takeaway: 1210.5, delivery: 670,
+             discounts: 50, voided: 45, expenses: 150, returns: 0, advances: 100, opening_cash: 500, drawer: 4380.5, pending: 640, open_orders: 4,
+             methods: [{ name: 'كاش', amount: 4210.5 }, { name: 'فيزا', amount: 620 }] },
+    today: { sales: 7120, invoices: 93 }, last_closed: { no: 11, closed_at: iso(300), expected: 2290, counted: 2285 }, items: D.items } };
+}
+
+if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (DEMO && !token) { token = 'demo'; }
+load(true);
+</script>
+</body>
+</html>
