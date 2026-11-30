@@ -121,6 +121,13 @@ input { font: inherit; }
     <div class="row"><span>المرتجعات</span><b id="returns">0</b></div>
     <div class="row"><span>السلف</span><b id="advances">0</b></div>
   </div>
+  <div class="card" id="soldCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span class="label">أكتر 5 أصناف اتباعت في الوردية</span>
+    </div>
+    <div id="top5"></div>
+    <button id="btnAllSold" class="btn ghost" style="margin-top:10px;padding:11px;font-size:15px">كل الأصناف اللي اتباعت</button>
+  </div>
   <div class="card">
     <div class="row"><span>مبيعات النهارده كلها</span><b id="todaySales">0</b></div>
     <div class="row"><span>فواتير النهارده</span><b id="todayInvoices">0</b></div>
@@ -148,6 +155,16 @@ input { font: inherit; }
     <button id="btnSave" class="btn green">غيّر السعر</button>
     <button id="btnCancel" class="btn ghost">رجوع</button>
     <div id="sheetErr" class="err" role="alert"></div>
+  </div>
+</div>
+
+<!-- ================= كل الأصناف اللي اتباعت ================= -->
+<div id="soldSheet" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="soldTitle">
+  <div class="sheet" style="max-height:85vh;overflow:auto">
+    <h3 id="soldTitle">الأصناف اللي اتباعت في الوردية</h3>
+    <div class="label" id="soldTotal" style="margin-bottom:8px"></div>
+    <div id="soldAll"></div>
+    <button id="btnSoldClose" class="btn ghost">رجوع</button>
   </div>
 </div>
 
@@ -262,9 +279,27 @@ function render() {
   $('todayInvoices').textContent = t.invoices ?? 0;
   const lc = d.last_closed;
   $('lastClosed').textContent = lc ? `رقم ${lc.no} · ${ago(lc.closed_at)}` + (lc.expected != null && lc.counted != null ? ` · الفرق ${money(lc.counted - lc.expected)}` : '') : '—';
+  renderSold(s);
   renderItems();
   renderChanges();
 }
+
+function soldRow(x, rank) {
+  return `<div class="row"><span>${rank ? `<b style="color:var(--sky)">${rank}.</b> ` : ""}${esc(x.name)}<small class="label" style="display:block">${esc(x.group)}</small></span>` +
+         `<span style="text-align:left"><b>${money(x.qty)}</b><small class="label" style="display:block">${money(x.value)} ج</small></span></div>`;
+}
+function renderSold(s) {
+  const sold = (s && s.open && s.sold) || [];
+  $("soldCard").classList.toggle("hidden", sold.length === 0);
+  $("top5").innerHTML = sold.slice(0, 5).map((x, i) => soldRow(x, i + 1)).join("");
+  $("btnAllSold").classList.toggle("hidden", sold.length <= 5);
+  $("soldAll").innerHTML = sold.map(x => soldRow(x, 0)).join("");
+  const q = sold.reduce((a, x) => a + Number(x.qty), 0), v = sold.reduce((a, x) => a + Number(x.value), 0);
+  $("soldTotal").textContent = `${sold.length} صنف · ${money(q)} قطعة · ${money(v)} ج`;
+}
+$("btnAllSold").onclick = () => $("soldSheet").classList.remove("hidden");
+$("btnSoldClose").onclick = () => $("soldSheet").classList.add("hidden");
+$("soldSheet").addEventListener("click", e => { if (e.target.id === "soldSheet") $("soldSheet").classList.add("hidden"); });
 
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
@@ -338,7 +373,8 @@ function demoRpc(name, args) {
   return { ok: true, code: '278869', name: 'كافيه النيل', updated_at: iso(2), changes: D.changes, data: {
     shift: { open: true, no: 12, opened_at: iso(260), by: 'أحمد', sales: 4830.5, invoices: 61, dinein: 2950, takeaway: 1210.5, delivery: 670,
              discounts: 50, voided: 45, expenses: 150, returns: 0, advances: 100, opening_cash: 500, drawer: 4380.5, pending: 640, open_orders: 4,
-             methods: [{ name: 'كاش', amount: 4210.5 }, { name: 'فيزا', amount: 620 }] },
+             methods: [{ name: 'كاش', amount: 4210.5 }, { name: 'فيزا', amount: 620 }],
+             sold: [['قهوة تركي','مشروبات ساخنة',38,1330],['شاورما فراخ','ساندوتشات',22,1870],['كابتشينو','مشروبات ساخنة',19,1045],['ليمون نعناع','مشروبات باردة',15,600],['بيتزا مارجريتا','بيتزا',9,1350],['شاي','مشروبات ساخنة',8,160],['برجر لحمة','ساندوتشات',4,480]].map(x => ({ name: x[0], group: x[1], qty: x[2], value: x[3] })) },
     today: { sales: 7120, invoices: 93 }, last_closed: { no: 11, closed_at: iso(300), expected: 2290, counted: 2285 }, items: D.items } };
 }
 

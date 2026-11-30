@@ -1,6 +1,6 @@
 // الأبلكيشن بيفتح حتى من غير نت (الشكل بس؛ الأرقام محتاجة نت).
 // غيّر رقم النسخة مع أي تحديث عشان الموبايلات تاخد الجديد.
-const CACHE = 'senero-owner-v1';
+const CACHE = 'senero-owner-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
