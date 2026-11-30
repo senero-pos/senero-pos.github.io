@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.0",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.0",
-    "sha256":  "5c933c3416a7afc1153b6e3163b36d63a3bd53c2ec5025720b97e6b22f497878",
-    "size_mb":  41,
-    "notes":  "أول نسخة من SENERO POS"
+    "version":  "1.0.1",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.1",
+    "sha256":  "9ab109ceadd01bf470ac369bd0ef94efad07dd1ee6a60b6060cb56193a0f881a",
+    "size_mb":  42,
+    "notes":  "أبلكيشن صاحب المحل، تقرير الموظفين الشهري، منع الدخول من جهازين، موافقة المدير على إعادة طباعة الشيك، تحذير طلب الدليفري المكرر، شكل جديد للتيك أواي، أيقونة البرنامج، وتسطيب أسهل لـ SQL بشريط تقدم"
 }
