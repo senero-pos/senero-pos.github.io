@@ -264,7 +264,7 @@ async function load(first) {
     if (!r.ok) { token = null; localStorage.removeItem('senero_token'); show('vLogin'); return; }
     data = r;
     render();
-    if (first) { show('vToday'); clearInterval(timer); timer = setInterval(() => load(false), 60000); }
+    if (first) { show('vToday'); clearInterval(timer); timer = setInterval(() => load(false), 20000); }
   } catch (e) {
     $('updated').textContent = 'مفيش نت دلوقتي';
     if (first) show('vLogin');
