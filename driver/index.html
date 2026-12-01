@@ -271,7 +271,7 @@ async function load(first) {
     renderAccount();
   } finally {
     busy = false;
-    if (first && token) { show('vOrders'); clearInterval(timer); timer = setInterval(() => load(false), 20000); }
+    if (first && token) { show(DEMO && new URLSearchParams(location.search).has('account') ? 'vAccount' : 'vOrders'); clearInterval(timer); timer = setInterval(() => load(false), 20000); }
   }
 }
 window.addEventListener('online', () => { if (token) load(false); });
