@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SENERO طيار">
+<title>SENERO POS · الطيار</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root { --bg:#0b1220; --panel:#111a2e; --card:#16213a; --line:#24314d; --fg:#f1f5f9; --muted:#94a3b8;
+        --blue:#2563eb; --sky:#38bdf8; --green:#22c55e; --gold:#fbbf24; --red:#f87171; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Segoe UI", Tahoma, system-ui, sans-serif; }
+body { min-height: 100vh; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 16px; }
+.hidden { display: none !important; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.top { display: flex; align-items: center; gap: 12px; padding: 14px 16px 6px; max-width: 560px; margin: 0 auto; }
+.logo { width: 40px; height: 40px; border-radius: 10px; }
+.top h1 { font-size: 18px; margin: 0; }
+.top small { color: var(--muted); display: block; font-size: 13px; }
+.tbtn { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: 8px 12px; }
+.tbtn:first-of-type { margin-inline-start: auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.card.done { opacity: .6; }
+.label { color: var(--muted); font-size: 14px; }
+.err { color: var(--red); min-height: 22px; font-size: 14px; margin-top: 8px; }
+.field { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--fg); border-radius: 12px; padding: 14px; font-size: 20px; margin-top: 6px; text-align: center; letter-spacing: 1px; }
+.field:focus { outline: 2px solid var(--sky); }
+.btn { width: 100%; border: 0; border-radius: 14px; padding: 17px; font-size: 19px; font-weight: 800; color: #fff; background: var(--blue); margin-top: 14px; }
+.btn.green { background: #16a34a; }
+.btn:disabled { opacity: .55; }
+.login { padding-top: 8vh; }
+.login .logo { width: 84px; height: 84px; border-radius: 20px; display: block; margin: 0 auto 14px; }
+.login h2 { text-align: center; margin: 0 0 4px; }
+.login p { text-align: center; color: var(--muted); margin: 0 0 22px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.no { font-size: 15px; color: var(--sky); font-weight: 800; }
+.ago { color: var(--muted); font-size: 13px; }
+.cust { font-size: 21px; font-weight: 800; margin: 8px 0 4px; }
+.addr { font-size: 16px; line-height: 1.5; }
+.items { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.5; }
+.collect { margin-top: 12px; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.35); border-radius: 12px; padding: 10px 12px;
+           display: flex; justify-content: space-between; align-items: center; }
+.collect b { font-size: 26px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.links a { display: block; text-align: center; text-decoration: none; color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+           border-radius: 12px; padding: 13px 6px; font-size: 16px; font-weight: 700; }
+.state { margin-top: 12px; text-align: center; font-weight: 800; font-size: 16px; padding: 10px; border-radius: 12px; }
+.state.arrived { color: var(--gold); background: rgba(251,191,36,.1); }
+.state.done { color: var(--green); background: rgba(34,197,94,.12); }
+.empty { text-align: center; color: var(--muted); padding: 50px 10px; font-size: 18px; }
+.empty b { display: block; font-size: 44px; margin-bottom: 10px; }
+.toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: #16a34a; color: #fff;
+         padding: 12px 18px; border-radius: 12px; font-weight: 700; z-index: 20; max-width: 90%; text-align: center; }
+.toast.bad { background: #b91c1c; }
+</style>
+</head>
+<body>
+
+<!-- ================= الدخول ================= -->
+<section id="vLogin" class="wrap login hidden">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <h2>SENERO · الطيار</h2>
+  <p>طلباتك، وعلّم وصلت وسلّمت</p>
+  <div class="card">
+    <label class="label" for="phone">رقم تليفونك</label>
+    <input id="phone" class="field" type="tel" inputmode="tel" autocomplete="username" dir="ltr" placeholder="01xxxxxxxxx">
+    <label class="label" for="pin" style="display:block;margin-top:14px">الرقم السري (من المحل)</label>
+    <input id="pin" class="field" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" dir="ltr">
+    <button id="btnLogin" class="btn">دخول</button>
+    <div id="loginErr" class="err" role="alert"></div>
+  </div>
+  <p style="font-size:14px">مش عارف الرقم السري؟ اسأل الكاشير أو صاحب المحل.</p>
+</section>
+
+<!-- ================= الطلبات ================= -->
+<header id="top" class="top hidden">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <div><h1 id="hello">أهلاً</h1><small id="store">—</small></div>
+  <button class="tbtn" id="btnRefresh" aria-label="تحديث">↻</button>
+  <button class="tbtn" id="btnLogout">خروج</button>
+</header>
+
+<section id="vOrders" class="wrap hidden">
+  <div id="list"></div>
+</section>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const API = 'https://uicgicmyjnbfmpojqvhq.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_AElQjuUpeEsiDQv0zqRYdw_RNce7Ii6';
+const DEMO = new URLSearchParams(location.search).has('demo');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = v => Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+// الأرقام العربي (٠١٢) ← إنجليزي
+const digits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, '');
+const timeText = iso => new Date(iso).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+let token = localStorage.getItem('senero_driver_token');
+let orders = [], timer = null, busy = false;
+
+async function rpc(name, args) {
+  if (DEMO) return demoRpc(name, args);
+  const r = await fetch(API + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  if (!r.ok) throw new Error('server ' + r.status);
+  return r.json();
+}
+
+function show(view) {
+  $('vLogin').classList.toggle('hidden', view !== 'vLogin');
+  $('vOrders').classList.toggle('hidden', view !== 'vOrders');
+  $('top').classList.toggle('hidden', view !== 'vOrders');
+}
+
+function toast(text, bad) {
+  const t = $('toast');
+  t.textContent = text; t.classList.toggle('bad', !!bad); t.classList.remove('hidden');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), 3000);
+}
+
+// ---------------- الدخول ----------------
+$('btnLogin').onclick = async () => {
+  const phone = digits($('phone').value), pin = digits($('pin').value);
+  $('loginErr').textContent = '';
+  if (phone.length < 8) { $('loginErr').textContent = 'اكتب رقم تليفونك.'; return; }
+  if (pin.length !== 4) { $('loginErr').textContent = 'الرقم السري 4 أرقام.'; return; }
+  $('btnLogin').disabled = true;
+  try {
+    const r = await rpc('driver_login', { p_phone: phone, p_pin: pin });
+    if (!r.ok) { $('loginErr').textContent = 'التليفون أو الرقم السري غلط.'; return; }
+    token = r.token; localStorage.setItem('senero_driver_token', token);
+    localStorage.setItem('senero_driver_store', r.store || '');
+    $('pin').value = '';
+    await load(true);
+  } catch { $('loginErr').textContent = 'مفيش نت. جرّب تاني.'; }
+  finally { $('btnLogin').disabled = false; }
+};
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
+
+$('btnLogout').onclick = async () => {
+  if (!confirm('تخرج من الأبلكيشن؟')) return;
+  try { await rpc('driver_logout', { p_token: token }); } catch {}
+  token = null; localStorage.removeItem('senero_driver_token'); clearInterval(timer);
+  show('vLogin');
+};
+$('btnRefresh').onclick = () => load(false);
+
+// ---------------- الطلبات ----------------
+async function load(first) {
+  if (busy) return;
+  busy = true;
+  try {
+    const r = await rpc('driver_list', { p_token: token });
+    if (!r.ok) { token = null; localStorage.removeItem('senero_driver_token'); clearInterval(timer); show('vLogin'); return; }
+    $('hello').textContent = 'أهلاً ' + (r.name || '');
+    $('store').textContent = localStorage.getItem('senero_driver_store') || '';
+    orders = r.orders || [];
+    render();
+    if (first) { show('vOrders'); clearInterval(timer); timer = setInterval(() => load(false), 20000); }
+  } catch {
+    if (first) { show('vOrders'); render(); }
+    toast('مفيش نت دلوقتي. هحاول تاني لوحدي.', true);
+  } finally { busy = false; }
+}
+
+function render() {
+  if (!orders.length) {
+    $('list').innerHTML = '<div class="empty"><b>👍</b>مفيش طلبات معاك دلوقتي</div>';
+    return;
+  }
+  // اللي لسه متسلّمش الأول
+  const sorted = [...orders].sort((a, b) => (!!a.done_at - !!b.done_at) || (new Date(a.dispatched_at) - new Date(b.dispatched_at)));
+  $('list').innerHTML = sorted.map(o => {
+    const mins = Math.max(0, Math.round((Date.now() - new Date(o.dispatched_at)) / 60000));
+    const tel = digits(o.phone);
+    const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.address || '');
+    let action;
+    if (o.done_at) {
+      action = `<div class="state done">✅ سلّمت الساعة ${timeText(o.done_at)} · ارجع المحل وسلّم الفلوس</div>`;
+    } else if (o.arrived_at) {
+      action = `<div class="state arrived">📍 وصلت الساعة ${timeText(o.arrived_at)}</div>
+                <button class="btn green" data-done="${o.order_id}">سلّمت الطلب وراجع ✅</button>`;
+    } else {
+      action = `<button class="btn" data-arrived="${o.order_id}">وصلت عند العميل 📍</button>`;
+    }
+    return `<div class="card${o.done_at ? ' done' : ''}">
+      <div class="head"><span class="no">طلب رقم ${esc(o.no)}</span><span class="ago">خرجت من ${mins} دقيقة</span></div>
+      <div class="cust">${esc(o.customer || 'عميل')}</div>
+      <div class="addr">${esc(o.address || '')}</div>
+      ${o.items ? `<div class="items">${esc(o.items)}</div>` : ''}
+      <div class="collect"><span>حصّل من العميل</span><b>${money(o.collect)} ج</b></div>
+      <div class="links">
+        ${tel ? `<a href="tel:${tel}">📞 اتصل بالعميل</a>` : '<a aria-disabled="true">📞 مفيش رقم</a>'}
+        <a href="${map}" target="_blank" rel="noopener">🗺️ الخريطة</a>
+      </div>
+      ${action}
+    </div>`;
+  }).join('');
+}
+
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const id = Number(b.dataset.arrived || b.dataset.done);
+  const step = b.dataset.arrived ? 'arrived' : 'done';
+  const o = orders.find(x => x.order_id === id);
+  if (!o) return;
+  // "سلّمت" مش بيرجع: نتأكد الأول عشان الدوسة الغلط
+  if (step === 'done' && !confirm(`سلّمت طلب "${o.customer || ''}" وحصّلت ${money(o.collect)} ج؟`)) return;
+  b.disabled = true;
+  try {
+    const r = await rpc('driver_mark', { p_token: token, p_order_id: id, p_step: step });
+    if (r.ok) {
+      const now = new Date().toISOString();
+      if (step === 'arrived') o.arrived_at = o.arrived_at || now;
+      else { o.arrived_at = o.arrived_at || now; o.done_at = o.done_at || now; }
+      render();
+      toast(step === 'arrived' ? 'تمام، المحل عرف إنك وصلت 👍' : 'تمام، المحل عرف إنك سلّمت ✅');
+    } else if (r.error === 'login') {
+      load(true);
+    } else {
+      toast('الطلب ده مبقاش معاك (اتنقل أو اتقفل).', true);
+      load(false);
+    }
+  } catch {
+    b.disabled = false;
+    toast('مفيش نت. دوس تاني لما النت يرجع.', true);
+  }
+});
+
+// ---------------- تجربة من غير سيرفر (?demo) ----------------
+const demoOrders = () => {
+  const ago = m => new Date(Date.now() - m * 60000).toISOString();
+  return [
+    { order_id: 1, no: 14, customer: 'أستاذ كريم', phone: '01011223344', address: 'المعادي، شارع 9، عمارة 12، الدور 3، شقة 5', items: '1× شاورما فراخ، 2× بيبسي', collect: 145, dispatched_at: ago(12), arrived_at: null, done_at: null },
+    { order_id: 2, no: 15, customer: 'مدام سارة', phone: '01099887766', address: 'مدينة نصر، عباس العقاد، عمارة 40', items: '1× بيتزا سوبر سوبريم', collect: 215.5, dispatched_at: ago(25), arrived_at: ago(3), done_at: null },
+    { order_id: 3, no: 11, customer: 'أستاذ حسن', phone: '01122334455', address: 'المعادي، شارع 233', items: '2× برجر لحمة', collect: 270, dispatched_at: ago(40), arrived_at: ago(22), done_at: ago(20) }];
+};
+let demo = null;
+function demoRpc(name, a) {
+  demo = demo || demoOrders();
+  if (name === 'driver_login') return a.p_pin === '1234' ? { ok: true, token: 'demo', name: 'محمود', store: 'كافيه النيل' } : { ok: false };
+  if (name === 'driver_list') return { ok: true, name: 'محمود', orders: JSON.parse(JSON.stringify(demo)) };
+  if (name === 'driver_mark') {
+    const o = demo.find(x => x.order_id === a.p_order_id); const now = new Date().toISOString();
+    if (!o) return { ok: false };
+    o.arrived_at = o.arrived_at || now; if (a.p_step === 'done') o.done_at = o.done_at || now;
+    return { ok: true };
+  }
+  return { ok: true };
+}
+
+if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (DEMO && !token) { token = 'demo'; localStorage.setItem('senero_driver_store', 'كافيه النيل'); }
+if (token) load(true); else show('vLogin');
+</script>
+</body>
+</html>
