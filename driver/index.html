@@ -60,6 +60,23 @@ button { cursor: pointer; }
 .toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: #16a34a; color: #fff;
          padding: 12px 18px; border-radius: 12px; font-weight: 700; z-index: 20; max-width: 90%; text-align: center; }
 .toast.bad { background: #b91c1c; }
+.tabs { display: flex; gap: 8px; max-width: 560px; margin: 6px auto 0; padding: 0 16px; }
+.tabs button { flex: 1; background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 12px; padding: 11px; font-weight: 800; font-size: 16px; }
+.tabs button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.sum div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.sum small { color: var(--muted); display: block; font-size: 13px; }
+.sum b { display: block; font-size: 24px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.sum span { color: var(--muted); font-size: 13px; }
+.line { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.line b { font-variant-numeric: tabular-nums; }
+.line small { color: var(--muted); display: block; font-size: 12px; margin-top: 2px; }
+#offline { max-width: 528px; margin: 10px auto 0; background: rgba(251,191,36,.12); color: var(--gold); border: 1px solid rgba(251,191,36,.35);
+           border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; text-align: center; }
+@media (max-width: 560px) { #offline { margin: 10px 16px 0; } }
+.state small { font-weight: 600; font-size: 13px; opacity: .9; }
+.note { color: var(--muted); font-size: 13px; text-align: center; margin: 10px 0 20px; }
 </style>
 </head>
 <body>
@@ -88,8 +105,25 @@ button { cursor: pointer; }
   <button class="tbtn" id="btnLogout">خروج</button>
 </header>
 
+<nav id="tabs" class="tabs hidden">
+  <button id="tabOrders" class="active">طلباتي</button>
+  <button id="tabAccount">حسابي</button>
+</nav>
+
+<div id="offline" class="hidden" role="status"></div>
+
 <section id="vOrders" class="wrap hidden">
   <div id="list"></div>
+</section>
+
+<section id="vAccount" class="wrap hidden">
+  <div class="sum">
+    <div><small>سلّمت فلوسه للمحل</small><b id="accDone" style="color:var(--green)">0</b><span id="accDoneN">0 طلب</span></div>
+    <div><small>لسه معايا</small><b id="accOpen" style="color:var(--gold)">0</b><span id="accOpenN">0 طلب</span></div>
+  </div>
+  <p id="accUpdated" class="note" style="margin:0 0 10px"></p>
+  <div id="accList"></div>
+  <p class="note">الحساب ده للوردية اللي شغالة دلوقتي، وبيتصفّر لما الوردية تتقفل.</p>
 </section>
 
 <div id="toast" class="toast hidden" role="status"></div>
@@ -105,7 +139,7 @@ const money = v => Number(v || 0).toLocaleString('en-US', { minimumFractionDigit
 const digits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, '');
 const timeText = iso => new Date(iso).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
 let token = localStorage.getItem('senero_driver_token');
-let orders = [], timer = null, busy = false;
+let orders = [], settled = [], timer = null, busy = false;
 
 async function rpc(name, args) {
   if (DEMO) return demoRpc(name, args);
@@ -115,10 +149,16 @@ async function rpc(name, args) {
 }
 
 function show(view) {
-  $('vLogin').classList.toggle('hidden', view !== 'vLogin');
-  $('vOrders').classList.toggle('hidden', view !== 'vOrders');
-  $('top').classList.toggle('hidden', view !== 'vOrders');
+  for (const v of ['vLogin', 'vOrders', 'vAccount']) $(v).classList.toggle('hidden', v !== view);
+  const inside = view !== 'vLogin';
+  $('top').classList.toggle('hidden', !inside);
+  $('tabs').classList.toggle('hidden', !inside);
+  $('tabOrders').classList.toggle('active', view === 'vOrders');
+  $('tabAccount').classList.toggle('active', view === 'vAccount');
+  if (!inside) $('offline').classList.add('hidden');
 }
+$('tabOrders').onclick = () => show('vOrders');
+$('tabAccount').onclick = () => show('vAccount');
 
 function toast(text, bad) {
   const t = $('toast');
@@ -136,6 +176,7 @@ $('btnLogin').onclick = async () => {
   try {
     const r = await rpc('driver_login', { p_phone: phone, p_pin: pin });
     if (!r.ok) { $('loginErr').textContent = 'التليفون أو الرقم السري غلط.'; return; }
+    clearLocal();
     token = r.token; localStorage.setItem('senero_driver_token', token);
     localStorage.setItem('senero_driver_store', r.store || '');
     $('pin').value = '';
@@ -148,27 +189,105 @@ $('pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin')
 $('btnLogout').onclick = async () => {
   if (!confirm('تخرج من الأبلكيشن؟')) return;
   try { await rpc('driver_logout', { p_token: token }); } catch {}
-  token = null; localStorage.removeItem('senero_driver_token'); clearInterval(timer);
+  token = null; localStorage.removeItem('senero_driver_token'); clearLocal(); clearInterval(timer);
   show('vLogin');
 };
 $('btnRefresh').onclick = () => load(false);
+
+// ---------------- من غير نت ----------------
+// آخر طلبات وصلت بتتحفظ على الموبايل وتظهر لو النت فصل، والدوسات اللي من غير نت بتتحفظ وتتبعت لوحدها بعدين.
+const CACHE_KEY = 'senero_driver_cache', CACHE_AT = 'senero_driver_cache_at', PENDING_KEY = 'senero_driver_pending';
+let lastOk = Number(localStorage.getItem(CACHE_AT)) || 0;
+const pending = () => { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); } catch { return []; } };
+const savePending = list => localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+function clearLocal() { for (const k of [CACHE_KEY, CACHE_AT, PENDING_KEY]) localStorage.removeItem(k); lastOk = 0; orders = []; settled = []; }
+
+function agoText(t) {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  return m < 1 ? 'من أقل من دقيقة' : m < 60 ? `من ${m} دقيقة` : `الساعة ${timeText(new Date(t).toISOString())}`;
+}
+
+function setOffline(on) {
+  $('offline').classList.toggle('hidden', !on);
+  if (on) $('offline').textContent = '⚠️ مفيش نت دلوقتي' + (lastOk ? ` · آخر تحديث ${agoText(lastOk)}` : '') + ' · هحاول تاني لوحدي';
+}
+
+// الدوسات اللي لسه متبعتتش تبان على الطلبات
+function applyPending() {
+  for (const p of pending()) {
+    const o = orders.find(x => x.order_id === p.id);
+    if (!o) continue;
+    o.arrived_at = o.arrived_at || p.at;
+    if (p.step === 'done') o.done_at = o.done_at || p.at;
+    o.pending = true;
+  }
+}
+
+async function flush() {
+  const list = pending();
+  if (!list.length) return;
+  const left = [];
+  for (const p of list) {
+    try {
+      const r = await rpc('driver_mark', { p_token: token, p_order_id: p.id, p_step: p.step, p_at: p.at });
+      if (!r.ok && r.error === 'login') left.push(p);   // اتسجلت تاني: نسيبها (الطلب اللي اتنقل أو اتقفل بيتشال)
+    } catch { left.push(p); }                          // لسه مفيش نت
+  }
+  savePending(left);
+  if (!left.length) toast('اتبعت اللي دوسته وإنت من غير نت ✅');
+}
 
 // ---------------- الطلبات ----------------
 async function load(first) {
   if (busy) return;
   busy = true;
   try {
+    await flush();
     const r = await rpc('driver_list', { p_token: token });
-    if (!r.ok) { token = null; localStorage.removeItem('senero_driver_token'); clearInterval(timer); show('vLogin'); return; }
+    if (!r.ok) { token = null; localStorage.removeItem('senero_driver_token'); clearLocal(); clearInterval(timer); show('vLogin'); return; }
     $('hello').textContent = 'أهلاً ' + (r.name || '');
     $('store').textContent = localStorage.getItem('senero_driver_store') || '';
     orders = r.orders || [];
+    settled = r.settled || [];
+    lastOk = Date.now();
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ name: r.name, orders, settled }));
+    localStorage.setItem(CACHE_AT, String(lastOk));
+    applyPending();
+    setOffline(false);
     render();
-    if (first) { show('vOrders'); clearInterval(timer); timer = setInterval(() => load(false), 20000); }
+    renderAccount();
   } catch {
-    if (first) { show('vOrders'); render(); }
-    toast('مفيش نت دلوقتي. هحاول تاني لوحدي.', true);
-  } finally { busy = false; }
+    // مفيش نت: نعرض آخر حاجة اتحملت (مش "مفيش طلبات")
+    if (!orders.length && !settled.length) {
+      try {
+        const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (c) { orders = c.orders || []; settled = c.settled || []; $('hello').textContent = 'أهلاً ' + (c.name || ''); }
+      } catch {}
+      $('store').textContent = localStorage.getItem('senero_driver_store') || '';
+    }
+    applyPending();
+    setOffline(true);
+    render();
+    renderAccount();
+  } finally {
+    busy = false;
+    if (first && token) { show('vOrders'); clearInterval(timer); timer = setInterval(() => load(false), 20000); }
+  }
+}
+window.addEventListener('online', () => { if (token) load(false); });
+
+function renderAccount() {
+  const sum = list => list.reduce((s, o) => s + Number(o.collect || 0), 0);
+  $('accDone').textContent = money(sum(settled)) + ' ج';
+  $('accDoneN').textContent = settled.length + ' طلب';
+  $('accOpen').textContent = money(sum(orders)) + ' ج';
+  $('accOpenN').textContent = orders.length + ' طلب';
+  $('tabOrders').textContent = orders.length ? `طلباتي (${orders.length})` : 'طلباتي';
+  const lines = [
+    ...orders.map(o => `<div class="line"><div>طلب رقم ${esc(o.no)}<small>${o.done_at ? 'سلّمت للعميل · لسه مسلّمتش الفلوس' : 'لسه معايا'}</small></div><b style="color:var(--gold)">${money(o.collect)} ج</b></div>`),
+    ...[...settled].reverse().map(o => `<div class="line"><div>طلب رقم ${esc(o.no)}<small>سلّمت فلوسه للمحل ${o.settled_at ? 'الساعة ' + timeText(o.settled_at) : ''}</small></div><b style="color:var(--green)">${money(o.collect)} ج</b></div>`)];
+  $('accList').innerHTML = lines.length ? lines.join('') : '<div class="empty"><b>🧾</b>لسه مفيش طلبات في الوردية دي</div>';
+  $('accUpdated').textContent = lastOk ? `آخر تحديث ${agoText(lastOk)}` : '';
 }
 
 function render() {
@@ -183,10 +302,11 @@ function render() {
     const tel = digits(o.phone);
     const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.address || '');
     let action;
+    const wait = o.pending ? '<br><small>⏳ هتتبعت للمحل أول ما النت يرجع</small>' : '';
     if (o.done_at) {
-      action = `<div class="state done">✅ سلّمت الساعة ${timeText(o.done_at)} · ارجع المحل وسلّم الفلوس</div>`;
+      action = `<div class="state done">✅ سلّمت الساعة ${timeText(o.done_at)} · ارجع المحل وسلّم الفلوس${wait}</div>`;
     } else if (o.arrived_at) {
-      action = `<div class="state arrived">📍 وصلت الساعة ${timeText(o.arrived_at)}</div>
+      action = `<div class="state arrived">📍 وصلت الساعة ${timeText(o.arrived_at)}${wait}</div>
                 <button class="btn green" data-done="${o.order_id}">سلّمت الطلب وراجع ✅</button>`;
     } else {
       action = `<button class="btn" data-arrived="${o.order_id}">وصلت عند العميل 📍</button>`;
@@ -216,13 +336,13 @@ $('list').addEventListener('click', async e => {
   // "سلّمت" مش بيرجع: نتأكد الأول عشان الدوسة الغلط
   if (step === 'done' && !confirm(`سلّمت طلب "${o.customer || ''}" وحصّلت ${money(o.collect)} ج؟`)) return;
   b.disabled = true;
+  const at = new Date().toISOString();
+  const markLocal = () => { o.arrived_at = o.arrived_at || at; if (step === 'done') o.done_at = o.done_at || at; };
   try {
-    const r = await rpc('driver_mark', { p_token: token, p_order_id: id, p_step: step });
+    const r = await rpc('driver_mark', { p_token: token, p_order_id: id, p_step: step, p_at: at });
     if (r.ok) {
-      const now = new Date().toISOString();
-      if (step === 'arrived') o.arrived_at = o.arrived_at || now;
-      else { o.arrived_at = o.arrived_at || now; o.done_at = o.done_at || now; }
-      render();
+      markLocal();
+      render(); renderAccount();
       toast(step === 'arrived' ? 'تمام، المحل عرف إنك وصلت 👍' : 'تمام، المحل عرف إنك سلّمت ✅');
     } else if (r.error === 'login') {
       load(true);
@@ -231,8 +351,13 @@ $('list').addEventListener('click', async e => {
       load(false);
     }
   } catch {
-    b.disabled = false;
-    toast('مفيش نت. دوس تاني لما النت يرجع.', true);
+    // مفيش نت: الدوسة بتتحفظ بوقتها وتتبعت لوحدها أول ما النت يرجع
+    savePending([...pending().filter(p => !(p.id === id && p.step === step)), { id, step, at }]);
+    markLocal();
+    o.pending = true;
+    setOffline(true);
+    render(); renderAccount();
+    toast('مفيش نت: اتسجلت عندك وهتتبعت لوحدها أول ما النت يرجع ⏳');
   }
 });
 
@@ -245,10 +370,14 @@ const demoOrders = () => {
     { order_id: 3, no: 11, customer: 'أستاذ حسن', phone: '01122334455', address: 'المعادي، شارع 233', items: '2× برجر لحمة', collect: 270, dispatched_at: ago(40), arrived_at: ago(22), done_at: ago(20) }];
 };
 let demo = null;
+window.demoOffline = new URLSearchParams(location.search).has('off');
 function demoRpc(name, a) {
+  if (window.demoOffline && name !== 'driver_login') throw new Error('offline');
   demo = demo || demoOrders();
   if (name === 'driver_login') return a.p_pin === '1234' ? { ok: true, token: 'demo', name: 'محمود', store: 'كافيه النيل' } : { ok: false };
-  if (name === 'driver_list') return { ok: true, name: 'محمود', orders: JSON.parse(JSON.stringify(demo)) };
+  if (name === 'driver_list') return { ok: true, name: 'محمود', orders: JSON.parse(JSON.stringify(demo)),
+    settled: [{ order_id: 9, no: 8, collect: 180, settled_at: new Date(Date.now() - 50 * 60000).toISOString() },
+              { order_id: 7, no: 6, collect: 95, settled_at: new Date(Date.now() - 90 * 60000).toISOString() }] };
   if (name === 'driver_mark') {
     const o = demo.find(x => x.order_id === a.p_order_id); const now = new Date().toISOString();
     if (!o) return { ok: false };
