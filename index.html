@@ -166,6 +166,13 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   .act { min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .act { transition: none; } .act:hover { transform: none; } }
+.manual-box { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; margin-top: 24px; }
+.manual-box .act { min-height: 96px; }
+.manual-list { margin: 0; padding-inline-start: 20px; color: var(--muted); }
+.manual-list li { margin-block: 4px; }
+.manual-btns { display: grid; gap: 12px; }
+.visits { color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .manual-box { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -262,6 +269,40 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   </div>
 </section>
 
+<section id="manual">
+  <div class="wrap">
+    <div class="eyebrow">دليل الاستخدام</div>
+    <h2>الشرح كله بالصور، من الموبايل</h2>
+    <div class="manual-box">
+      <ul class="manual-list">
+        <li>كل خطوة بصورتها من البرنامج نفسه</li>
+        <li>فهرس: دوس على أي جزء يوديك عليه على طول</li>
+        <li>البيع والطاولات والدليفري والمصروفات وتقفيل الوردية</li>
+      </ul>
+      <div class="manual-btns">
+        <a class="act main" href="manual/" style="--c:#0f6e33"><strong>افتح دليل الاستخدام</strong><small>بيفتح على الموبايل والكمبيوتر</small></a>
+        <a class="act" href="#manual-videos" style="--c:#2563eb"><strong>شوف فيديو الشرح</strong><small>نفس الصور في فيديو قصير</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manual-videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">فيديو الشرح</div>
+    <h2>الدليل كله في 7 فيديوهات قصيرة</h2>
+    <div class="videos">
+      <a class="video" href="videos/manual-1.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>1. التسطيب وأول تشغيل</strong><small>دقيقة و14 ثانية · فيديو طولي للموبايل</small></a>
+      <a class="video" href="videos/manual-2.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>2. الدخول والشاشة الرئيسية</strong><small>46 ثانية · فيديو طولي للموبايل</small></a>
+      <a class="video" href="videos/manual-3.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>3. الوردية: فتح وتقفيل</strong><small>دقيقة و9 ثواني · فيديو طولي للموبايل</small></a>
+      <a class="video" href="videos/manual-4.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>4. البيع: تيك أواي وصالة ودليفري</strong><small>4 دقايق و44 ثانية · فيديو طولي للموبايل</small></a>
+      <a class="video" href="videos/manual-5.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>5. المصروفات والمرتجع والسلف والحضور</strong><small>دقيقة و19 ثانية · فيديو طولي للموبايل</small></a>
+      <a class="video" href="videos/manual-6.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>6. التقارير والنسخ الاحتياطي والاشتراك</strong><small>52 ثانية · فيديو طولي للموبايل</small></a>
+      <a class="video" href="videos/manual-7.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>7. الإعدادات</strong><small>دقيقة و46 ثانية · فيديو طولي للموبايل</small></a>
+    </div>
+  </div>
+</section>
+
 <section id="videos">
   <div class="wrap">
     <div class="eyebrow">فيديوهات شرح قصيرة</div>
@@ -322,7 +363,8 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   <div class="wrap">
     <div class="logo">SENERO POS</div>
     <div>واتساب: <span class="phone" id="phone">01205988194</span> <button class="copy" id="copyPhone" type="button">نسخ الرقم</button></div>
-    <div class="social"><a href="https://www.youtube.com/@SeneroPOS" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.facebook.com/profile.php?id=61596712455018" target="_blank" rel="noopener">فيسبوك</a></div>
+    <div class="visits" id="visits" hidden></div>
+    <div class="social"><a href="manual/">دليل الاستخدام</a><a href="https://www.youtube.com/@SeneroPOS" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.facebook.com/profile.php?id=61596712455018" target="_blank" rel="noopener">فيسبوك</a></div>
   </div>
 </footer>
 
@@ -373,5 +415,24 @@ document.getElementById('copyPhone').addEventListener('click', function () {
 });
 </script>
 
+<script>
+// عداد الزوار: كل متصفح بيتحسب مرة في اليوم (Supabase: site_hit)
+(function () {
+  var page = 'home', day = new Date().toISOString().slice(0, 10), k = 'senero_seen_' + page;
+  var first = false; try { first = localStorage.getItem(k) !== day; } catch (e) {}
+  fetch('https://uicgicmyjnbfmpojqvhq.supabase.co/rest/v1/rpc/site_hit', {
+    method: 'POST',
+    headers: { apikey: 'sb_publishable_AElQjuUpeEsiDQv0zqRYdw_RNce7Ii6', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_page: page, p_count: first })
+  }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    try { localStorage.setItem(k, day); } catch (e) {}
+    var el = document.getElementById('visits');
+    if (!el) return;
+    var n = function (v) { return Number(v || 0).toLocaleString('ar-EG'); };
+    el.textContent = '👀 زوار الموقع: ' + n(d.total) + ' · النهارده: ' + n(d.today);
+    el.hidden = false;
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
