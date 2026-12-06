@@ -171,7 +171,9 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 .manual-list { margin: 0; padding-inline-start: 20px; color: var(--muted); }
 .manual-list li { margin-block: 4px; }
 .manual-btns { display: grid; gap: 12px; }
-.visits { color: var(--muted); font-size: .95rem; }
+.visits { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-weight: 700; font-size: .95rem; white-space: nowrap; }
+.visits[hidden] { display: none; }
+.top .wrap { flex-wrap: wrap; }
 @media (max-width: 760px) { .manual-box { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -190,6 +192,7 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 <header class="top">
   <div class="wrap">
     <div class="logo">SENERO POS</div>
+    <div class="visits" id="visits" hidden></div>
     <a class="wa-mini" href="https://wa.me/201205988194" target="_blank" rel="noopener">واتساب: <b>01205988194</b></a>
   </div>
 </header>
@@ -363,7 +366,6 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   <div class="wrap">
     <div class="logo">SENERO POS</div>
     <div>واتساب: <span class="phone" id="phone">01205988194</span> <button class="copy" id="copyPhone" type="button">نسخ الرقم</button></div>
-    <div class="visits" id="visits" hidden></div>
     <div class="social"><a href="manual/">دليل الاستخدام</a><a href="https://www.youtube.com/@SeneroPOS" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.facebook.com/profile.php?id=61596712455018" target="_blank" rel="noopener">فيسبوك</a></div>
   </div>
 </footer>
