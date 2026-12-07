@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.5",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.5",
-    "sha256":  "614347fe65295ae0e1025fb4756a4df99f0cafdf0ac6443513e624c38e2e8072",
+    "version":  "1.0.6",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.6",
+    "sha256":  "71e0195fee72386d3a05d319ea4ae362fa90e8ea694439f65763e19670cfa0df",
     "size_mb":  47,
-    "notes":  "لو قاعدة البيانات اتفصلت من SQL وملفها لسه موجود، البرنامج بيرجّعها ببياناتها بدل ما يقف"
+    "notes":  "رسايل من SENERO بتظهر على الشاشة الرئيسية، وتحسينات في معلومات الجهاز"
 }
