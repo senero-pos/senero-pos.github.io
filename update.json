@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.4",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.4",
-    "sha256":  "4f7ff54e0277d0c101172d4cb5c26ec34f892daf5076326fb292ffbc0267da36",
+    "version":  "1.0.5",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.5",
+    "sha256":  "614347fe65295ae0e1025fb4756a4df99f0cafdf0ac6443513e624c38e2e8072",
     "size_mb":  47,
-    "notes":  "حماية أكتر للبيانات: سجل لأي تعديل على الفواتير والفلوس من برّه البرنامج وتنبيه لصاحب المحل - قفل حساب sa - التجربة المجانية مرة واحدة لكل جهاز - تصليحات"
+    "notes":  "لو قاعدة البيانات اتفصلت من SQL وملفها لسه موجود، البرنامج بيرجّعها ببياناتها بدل ما يقف"
 }
