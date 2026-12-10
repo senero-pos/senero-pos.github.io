@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1810">
+<title>استلامات البن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#faf6f2;--ink:#1f1510;--mute:#6f5f54;--line:#e6ddd4;--esp:#2a1810;--crema:#d79a52;--green:#1d7a46;--red:#c0262d;--warn:#9a5b00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--esp);color:#f6ebdf;padding:14px max(4vw,14px);display:flex;align-items:center;gap:10px}
+header h1{font-size:22px;margin:0;flex:1}
+#who{display:flex;align-items:center;gap:8px;font-size:15px;color:#e4cfb9}
+main{max-width:720px;margin:auto;padding:18px max(4vw,14px) 70px}
+h2{font-size:26px;margin:4px 0 14px;line-height:1.2}
+h3{font-size:19px;margin:26px 0 10px}
+.ic{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:52px;padding:8px 16px;background:var(--card);color:var(--ink)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--crema);outline-offset:2px}
+input,textarea{width:100%;font:inherit;font-size:20px;padding:12px 14px;min-height:56px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{font-size:17px;min-height:130px}
+.lbl{display:block;font-weight:700;margin:16px 0 8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;color:#fff;border-radius:20px}
+.tile .ic{width:58px;height:58px}
+.t-req{background:var(--crema);color:var(--esp)}.t-send{background:var(--esp)}.t-recv{background:var(--green)}.t-ord{background:#8a4b20}.t-rev{background:#3b2a20}.t-set{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;border-radius:99px;min-width:34px;height:34px;display:grid;place-items:center;font-size:18px;padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pick{border:2px solid var(--line);background:#fff;min-height:64px;display:flex;align-items:center;gap:10px;justify-content:center;text-align:center}
+.pick.on{background:var(--esp);color:#fff;border-color:var(--esp)}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;display:inline-block}
+.line{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.lt{display:flex;align-items:center;gap:10px;font-size:20px}
+.lt b{flex:1}.lt .k{font-size:15px;color:var(--mute)}
+.x{min-height:44px;width:44px;padding:0;background:#fff;border:2px solid var(--line);color:var(--red);font-size:20px}
+.lr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.seg{display:flex;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);min-width:84px}
+.seg button.on{background:var(--esp);color:#fff;border-color:var(--esp)}
+.step{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.step button{width:52px;padding:0;font-size:28px;background:#fff;border:2px solid var(--line)}
+.step input{width:84px;text-align:center;font-weight:800;font-size:22px;padding:6px}
+.step span{font-size:15px;color:var(--mute)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin-top:14px;font-size:21px;background:var(--esp);color:#fff}
+.go .ic{width:30px;height:30px}
+.go.green{background:var(--green)}.go.red{background:var(--red)}.go.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.chip{min-height:44px;font-size:15px;padding:4px 14px;background:#fff;border:2px solid var(--line);margin-top:10px}
+header .chip{margin:0;background:transparent;color:#fff;border-color:#6b4a36}
+.back{background:none;padding:0 4px;min-height:44px;color:var(--mute);font-size:17px;display:flex;align-items:center;gap:4px}
+.back .ic{width:22px;height:22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:19px}
+.m{color:var(--mute);font-size:15px}
+.card ul{list-style:none;padding:0;margin:8px 0 0}
+.card li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.card li:first-child{border-top:0}
+.confirm{margin-top:14px;padding:14px;border-radius:14px;background:#fff4e5;border:2px solid var(--warn)}
+.confirm p{margin:0 0 6px;font-weight:800;font-size:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .go{margin-top:10px}
+.empty{color:var(--mute);padding:26px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+.ok{color:var(--green)}.bad{color:var(--red)}.warnc{color:var(--warn)}.mute{color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.kpis b{display:block;font-size:26px}.kpis span{font-size:14px;color:var(--mute)}
+.kpis .alert{border-color:var(--red);color:var(--red)}
+.per{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.per button{min-height:46px;font-size:16px;background:#fff;border:2px solid var(--line)}
+.per button.on{background:var(--esp);color:#fff;border-color:var(--esp)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td.n{white-space:nowrap}
+.tap{cursor:pointer}
+.hint{color:var(--mute);font-size:15px}
+.err{color:var(--red);font-weight:700;min-height:28px;margin-top:8px}
+.demo{background:#fff4e5;border:2px solid var(--crema);border-radius:14px;padding:12px;margin-top:20px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:var(--esp);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}.toast.bad{background:var(--red)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:420px){.kpis b{font-size:20px}.step{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-req" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+<header><h1>استلامات البن</h1><div id="who"></div></header>
+<main id="app"><p class="hint">بيحمّل…</p></main>
+<div id="toast" class="toast" role="status"></div>
+<script>
+{
+const API = 'https://uicgicmyjnbfmpojqvhq.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_AElQjuUpeEsiDQv0zqRYdw_RNce7Ii6';
+const DEMO = new URLSearchParams(location.search).has('demo');
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const digits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, '');
+const num = s => parseFloat(String(s).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.'));
+const r2 = n => Math.round(n * 100) / 100;
+const f = n => r2(+n || 0).toLocaleString('ar-EG');
+const when = t => new Date(t).toLocaleString('ar-EG', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+const KIND = { beans: 'حبوب', ground: 'مطحون' };
+const COLORS = ['#b5651d', '#2e7d5b', '#7a3fa0', '#c2185b', '#1565c0', '#ef6c00', '#5d4037', '#00838f', '#827717', '#ad1457'];
+const DAYS = { today: 1, week: 7, month: 31, all: 3650 };
+const ERR = { items: 'فيه صنف أو وزن مش مظبوط', to: 'اختار رايحة لمين', request: 'الطلب ده اتبعت أو اتلغى خلاص', state: 'العملية دي اتعملت قبل كده', recv: 'فيه وزن مش مظبوط', places: 'محتاج مكانين على الأقل', products: 'اكتب صنف واحد على الأقل', phone: 'رقم التليفون مش مظبوط', pin: 'الرقم السري 4 أرقام', name: 'اكتب الاسم', place: 'اختار مكان الموظف', owner: 'مينفعش تعدّل الحساب ده', full: 'وصلت لأقصى عدد', auth: 'اخرج وادخل تاني', roast: 'المطحنة مابتطلبش' };
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v) } catch (e) { return '' } };
+const TK = DEMO ? 'coffee_demo_token' : 'coffee_token';
+
+let tok = store(TK), S = null, screen = 'home', draft = null, ask = false, recv = {}, arm = '', period = 'week', open = '', busy = false, deferred = false, edit = null, needSetup = false;
+
+function toast(t, bad) { const e = $('#toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('show'), 2800) }
+
+async function rpc(name, args) {
+  if (DEMO) return demoRpc(name, args || {});
+  const r = await fetch(API + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  if (!r.ok) throw new Error('server ' + r.status);
+  return r.json();
+}
+async function call(name, args, okMsg) {
+  if (busy) return false; busy = true;
+  try {
+    const r = await rpc(name, { p_token: tok, ...args });
+    if (!r.ok) { toast(ERR[r.error] || 'ماتسجلش — جرّب تاني', true); if (r.error === 'auth') logout(); return false }
+    if (okMsg) toast(okMsg);
+    return true;
+  } catch (e) { toast('مفيش نت — جرّب تاني', true); return false }
+  finally { busy = false; await refresh() }
+}
+async function refresh() {
+  if (!tok) { render(); return }
+  try {
+    const r = await rpc('coffee_state', { p_token: tok, p_days: DAYS[period] });
+    if (!r.ok) { logout(); return }
+    S = r;
+  } catch (e) { if (!S) { app.innerHTML = '<div class="empty">مفيش نت. جرّب تاني.</div>'; return } }
+  render();
+}
+function logout() { if (tok) rpc('coffee_logout', { p_token: tok }).catch(() => { }); tok = ''; store(TK, null); S = null; screen = 'home'; draft = null; render() }
+
+const pc = p => COLORS[Math.max(0, (S?.products || []).indexOf(p)) % COLORS.length];
+const dot = p => `<i class="dot" style="background:${pc(p)}"></i>`;
+const sum = items => r2(items.reduce((a, x) => a + (+x.kg || 0), 0));
+const me = () => S.me, place = () => S.me.place, roast = () => S.places[0] || '', isOwner = () => S.me.role === 'owner';
+const incoming = () => S.shipments.filter(s => s.status === 'sent' && s.to_place === place());
+const openReq = () => S.requests.filter(r => r.status === 'open');
+const shortOf = s => s.status === 'received' ? r2(s.items.reduce((a, it, i) => a + Math.max(0, it.kg - (s.recv?.[i] ?? it.kg)), 0)) : 0;
+const gotOf = s => s.status === 'received' ? r2(s.items.reduce((a, it, i) => a + (+(s.recv?.[i] ?? it.kg)), 0)) : 0;
+const itemsV = (items, rv) => `<ul>${items.map((x, i) => `<li>${dot(x.product)}<span style="flex:1">${esc(x.product)} <span class="m">${KIND[x.kind] || ''}</span></span><b>${f(x.kg)} كجم</b>${rv ? (() => { const d = r2((rv[i] ?? x.kg) - x.kg); return d ? `<span class="${d < 0 ? 'bad' : 'warnc'}">${d < 0 ? 'ناقص' : 'زيادة'} ${f(Math.abs(d))}</span>` : '<span class="ok">✓</span>' })() : ''}</li>`).join('')}</ul>`;
+const back = () => `<button class="back" data-act="go" data-v="home">${ic('back')} رجوع</button>`;
+
+// ---------------- الشاشات ----------------
+function loginV() {
+  if (needSetup) return `<h2>أول مرة — حساب صاحب المكان</h2>
+    <label class="lbl" for="sn">اسمك</label><input id="sn" autocomplete="name">
+    <label class="lbl" for="lp">رقم تليفونك</label><input id="lp" inputmode="tel" autocomplete="tel">
+    <label class="lbl" for="lk">رقم سري (4 أرقام)</label><input id="lk" inputmode="numeric" type="password" maxlength="8" autocomplete="new-password">
+    <div class="err" id="le"></div><button class="go" data-act="setup">ابدأ</button>`;
+  return `<h2>دخول</h2>
+    <label class="lbl" for="lp">رقم التليفون</label><input id="lp" inputmode="tel" autocomplete="username">
+    <label class="lbl" for="lk">الرقم السري</label><input id="lk" inputmode="numeric" type="password" maxlength="8" autocomplete="current-password">
+    <div class="err" id="le"></div><button class="go" data-act="login">دخول</button>
+    ${DEMO ? `<div class="demo"><b>نسخة تجربة</b> — دوس على أي حد وادخل بيه (الرقم السري 1234):<div class="grid" style="margin-top:10px">${demoUsers().map(u => `<button class="pick" data-act="demo" data-v="${esc(u.phone)}">${esc(u.name)}<br>${esc(u.place || 'صاحب المكان')}</button>`).join('')}</div></div>` : ''}`;
+}
+
+function homeV() {
+  const tile = (v, cls, icon, label, n) => `<button class="tile ${cls}" data-act="go" data-v="${v}">${ic(icon)}<b>${label}</b>${n ? `<span class="badge">${f(n)}</span>` : ''}</button>`;
+  const T = [];
+  if (isOwner()) { T.push(tile('review', 't-rev', 'eye', 'المراجعة', openReq().length)); T.push(tile('admin', 't-set', 'gear', 'الإعدادات')) }
+  else {
+    if (place() === roast()) T.push(tile('orders', 't-ord', 'bell', 'طلبات الفروع', openReq().length));
+    else T.push(tile('request', 't-req', 'req', 'اطلب بن'));
+    T.push(tile('send', 't-send', 'truck', 'ابعت بن'));
+    T.push(tile('receive', 't-recv', 'box', 'استلم بن', incoming().length));
+  }
+  const setupHint = isOwner() && (!S.places.length || !S.products.length) ? '<div class="confirm"><p>ابدأ من الإعدادات</p>اكتب الأماكن والأصناف وضيف الموظفين.</div>' : '';
+  return `<h2>أهلاً ${esc(me().name)}</h2>${setupHint}<div class="tiles">${T.join('')}</div>`;
+}
+
+const stepV = (v, i, sc) => `<div class="step"><button data-act="step" data-sc="${esc(sc)}" data-i="${i}" data-d="0.5" aria-label="زوّد">+</button><input class="kg" data-sc="${esc(sc)}" data-i="${i}" inputmode="decimal" value="${esc(r2(v))}" aria-label="الوزن"><button data-act="step" data-sc="${esc(sc)}" data-i="${i}" data-d="-0.5" aria-label="قلّل">−</button><span>كجم</span></div>`;
+
+function editV() {
+  const d = draft, isReq = d.mode === 'request';
+  let h = back() + `<h2>${isReq ? 'اطلب بن من ' + esc(roast()) : 'ابعت بن'}</h2>`;
+  if (!isReq) {
+    if (d.requestId) h += `<div class="confirm" style="margin-top:0"><p>طلب ${esc(d.to)}</p>عدّل الوزن لو فيه حاجة مش موجودة.</div>`;
+    else h += `<span class="lbl">رايح لمين؟</span><div class="grid">${S.places.filter(x => x !== place()).map(x => `<button class="pick${d.to === x ? ' on' : ''}" data-act="to" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+  }
+  h += `<span class="lbl">دوس على الصنف</span><div class="grid">${S.products.map(x => `<button class="pick" data-act="add" data-v="${esc(x)}">${dot(x)}${esc(x)}</button>`).join('')}</div>`;
+  h += d.items.length ? d.items.map((it, i) => `<div class="line"><div class="lt">${dot(it.product)}<b>${esc(it.product)}</b><button class="x" data-act="del" data-i="${i}" aria-label="شيل">✕</button></div>
+    <div class="lr"><div class="seg"><button class="${it.kind === 'beans' ? 'on' : ''}" data-act="kind" data-i="${i}" data-v="beans">حبوب</button><button class="${it.kind === 'ground' ? 'on' : ''}" data-act="kind" data-i="${i}" data-v="ground">مطحون</button></div>${stepV(it.kg, i, 'd')}</div></div>`).join('')
+    : '<div class="empty" style="margin-top:12px">لسه مااخترتش أصناف</div>';
+  if (d.items.length) h += ask
+    ? `<div class="confirm"><p>${isReq ? 'هتطلب' : 'هتبعت لـ ' + esc(d.to)}: ${f(sum(d.items))} كجم</p>${itemsV(d.items)}<div class="row"><button class="go green" data-act="save">${ic('check')} أيوه</button><button class="go ghost" data-act="unask">رجوع</button></div></div>`
+    : `<button class="go" data-act="ask">${ic(isReq ? 'req' : 'truck')} ${isReq ? 'ابعت الطلب' : 'ابعت الشحنة'}</button>`;
+  if (isReq) {
+    const mine = S.requests.filter(r => r.from_place === place() && r.status !== 'cancelled').slice(0, 10);
+    if (mine.length) h += '<h3>طلباتك</h3>' + mine.map(r => reqCard(r, true)).join('');
+  } else {
+    const tr = S.shipments.filter(s => s.from_place === place() && s.status === 'sent');
+    if (tr.length) h += '<h3>في الطريق من عندك</h3>' + tr.map(s => `<div class="card">${shipHead(s)}${itemsV(s.items)}<button class="${arm === 'S' + s.id ? 'go red' : 'chip'}" data-act="cancelS" data-v="${s.id}">${arm === 'S' + s.id ? 'متأكد؟ دوس تاني للإلغاء' : 'إلغاء الشحنة'}</button></div>`).join('');
+  }
+  return h;
+}
+
+const shipHead = s => `<div class="ch"><b>${esc(s.from_place)} ← ${esc(s.to_place)}</b><span class="m">${when(s.sent_at)}</span></div><div class="m">بعتها ${esc(s.sender)}${s.receiver ? ' · استلمها ' + esc(s.receiver) : ''}</div>`;
+const RS = { open: ['مستني', 'warnc'], sent: ['اتبعت ✓', 'ok'], cancelled: ['اتلغى', 'mute'] };
+function reqCard(r, mine) {
+  const st = RS[r.status] || ['', ''];
+  return `<div class="card"><div class="ch"><b>${mine ? 'طلب' : 'طلب ' + esc(r.from_place)} · ${f(sum(r.items))} كجم</b><span class="${st[1]}">${st[0]}</span></div><div class="m">${esc(r.by_user)} · ${when(r.at)}</div>${itemsV(r.items)}
+  ${!mine && r.status === 'open' && !isOwner() && place() === roast() ? `<button class="go" data-act="fill" data-v="${r.id}">${ic('truck')} جهّز الشحنة</button>` : ''}
+  ${mine && r.status === 'open' ? `<button class="${arm === 'R' + r.id ? 'go red' : 'chip'}" data-act="cancelR" data-v="${r.id}">${arm === 'R' + r.id ? 'متأكد؟ دوس تاني' : 'إلغاء الطلب'}</button>` : ''}</div>`;
+}
+
+function recvV() {
+  const L = incoming();
+  let h = back() + '<h2>استلم بن</h2>';
+  if (!L.length) return h + `<div class="empty">مفيش بن جاي لـ ${esc(place())} دلوقتي</div>`;
+  return h + L.map(s => {
+    const e = recv[s.id];
+    let b = `<div class="card">${shipHead(s)}`;
+    if (!e) return b + itemsV(s.items) + `<button class="go green" data-act="rok" data-v="${s.id}">${ic('check')} وصل كله مظبوط</button><button class="go ghost" data-act="redit" data-v="${s.id}">فيه حاجة ناقصة أو زيادة</button></div>`;
+    b += '<span class="lbl">ظبّط اللي وصل فعلاً</span>' + s.items.map((it, i) => `<div class="line"><div class="lt">${dot(it.product)}<b>${esc(it.product)}</b><span class="k">${KIND[it.kind] || ''} · اتبعت ${f(it.kg)}</span></div><div class="lr">${stepV(e.kg[i], i, String(s.id))}</div></div>`).join('');
+    if (e.ask) {
+      const diffs = s.items.map((it, i) => ({ it, d: r2(e.kg[i] - it.kg) })).filter(x => x.d);
+      b += `<div class="confirm"><p>${diffs.length ? 'متأكد من الفرق ده؟' : 'كله مظبوط'}</p><ul>${diffs.map(x => `<li class="${x.d < 0 ? 'bad' : 'warnc'}">${dot(x.it.product)}${esc(x.it.product)}: ${x.d < 0 ? 'ناقص' : 'زيادة'} ${f(Math.abs(x.d))} كجم</li>`).join('')}</ul><div class="row"><button class="go green" data-act="rsave" data-v="${s.id}">${ic('check')} أيوه</button><button class="go ghost" data-act="runask" data-v="${s.id}">رجوع</button></div></div>`;
+    } else b += `<button class="go" data-act="rask" data-v="${s.id}">${ic('check')} تأكيد الاستلام</button><button class="chip" data-act="rcancel" data-v="${s.id}">رجوع</button>`;
+    return b + '</div>';
+  }).join('');
+}
+
+function ordersV() {
+  const L = openReq();
+  return back() + '<h2>طلبات الفروع</h2>' + (L.length ? L.map(r => reqCard(r, false)).join('') : '<div class="empty">مفيش طلبات جديدة</div>');
+}
+
+function periodStart() { const d = new Date(); if (period === 'today') return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); if (period === 'week') return Date.now() - 7 * 864e5; if (period === 'month') return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); return 0 }
+function reviewV() {
+  const from = periodStart();
+  const L = S.shipments.filter(s => new Date(s.sent_at).getTime() >= from);
+  const R = S.requests.filter(r => new Date(r.at).getTime() >= from && r.status !== 'cancelled');
+  const tShort = r2(L.reduce((a, s) => a + shortOf(s), 0));
+  let h = back() + `<h2>المراجعة</h2><div class="per">${[['today', 'النهارده'], ['week', 'أسبوع'], ['month', 'الشهر'], ['all', 'الكل']].map(([k, t]) => `<button class="${period === k ? 'on' : ''}" data-act="per" data-v="${k}">${t}</button>`).join('')}</div>`;
+  h += `<div class="kpis"><div><b>${f(openReq().length)}</b><span>طلبات مستنية</span></div><div><b>${f(S.shipments.filter(s => s.status === 'sent').length)}</b><span>في الطريق</span></div><div class="${tShort ? 'alert' : ''}"><b>${f(tShort)}</b><span>كجم ناقص</span></div></div>`;
+  h += `<h3>كل مكان</h3><table><thead><tr><th>المكان</th><th>طلب</th><th>استلم</th><th>ناقص</th></tr></thead><tbody>${S.places.map(p => {
+    const rq = sum(R.filter(r => r.from_place === p).flatMap(r => r.items)), got = r2(L.filter(s => s.to_place === p).reduce((a, s) => a + gotOf(s), 0)), sh = r2(L.filter(s => s.to_place === p).reduce((a, s) => a + shortOf(s), 0));
+    return `<tr><td>${esc(p)}</td><td class="n">${f(rq)}</td><td class="n">${f(got)}</td><td class="n ${sh ? 'bad' : ''}">${f(sh)}</td></tr>`;
+  }).join('')}</tbody></table><p class="hint">الأرقام بالكيلو.</p>`;
+  const oq = openReq(); if (oq.length) h += '<h3>طلبات مستنية</h3>' + oq.map(r => reqCard(r, false)).join('');
+  h += '<h3>الشحنات</h3>' + (L.length ? L.map(s => {
+    const sh = shortOf(s), st = s.status === 'sent' ? ['في الطريق', 'warnc'] : s.status === 'cancelled' ? ['اتلغت', 'mute'] : sh ? ['ناقص ' + f(sh) + ' كجم', 'bad'] : ['وصلت مظبوط ✓', 'ok'];
+    const rq = s.request_id ? S.requests.find(r => r.id === s.request_id) : null;
+    return `<div class="card tap" data-act="open" data-v="${s.id}"><div class="ch"><b>${esc(s.from_place)} ← ${esc(s.to_place)} · ${f(sum(s.items))} كجم</b><span class="${st[1]}">${st[0]}</span></div><div class="m">${when(s.sent_at)} · ${esc(s.sender)}${s.receiver ? ' ← ' + esc(s.receiver) : ''}${s.cancelled_by ? ' · لغاها ' + esc(s.cancelled_by) : ''}</div>
+      ${open === String(s.id) ? itemsV(s.items, s.status === 'received' ? s.recv : null) + (rq ? `<p class="m">الفرع كان طالب ${f(sum(rq.items))} كجم (${esc(rq.by_user)})</p>` : '') + (s.recv_at ? `<p class="m">اتستلمت ${when(s.recv_at)}</p>` : '') : '<p class="m" style="margin:4px 0 0">دوس للتفاصيل</p>'}</div>`;
+  }).join('') : '<div class="empty">مفيش شحنات في الفترة دي</div>');
+  return h;
+}
+
+function adminV() {
+  const U = S.users || [];
+  const e = edit;
+  let h = back() + `<h2>الإعدادات</h2>
+  <h3>الأماكن والأصناف</h3><p class="hint">كل سطر اسم. <b>أول مكان هو المطحنة.</b></p>
+  <label class="lbl" for="sP">الأماكن</label><textarea id="sP">${esc(S.places.join('\n'))}</textarea>
+  <label class="lbl" for="sR">أصناف البن</label><textarea id="sR">${esc(S.products.join('\n'))}</textarea>
+  <button class="go" data-act="saveS">حفظ الأماكن والأصناف</button>
+  <h3>الموظفين</h3>`;
+  if (e) {
+    const own = e.role === 'owner';
+    h += `<div class="card"><b>${e.isNew ? 'موظف جديد' : 'تعديل ' + esc(e.name)}</b>
+    <label class="lbl" for="un">الاسم</label><input id="un" value="${esc(e.name)}">
+    <label class="lbl" for="up">رقم التليفون</label><input id="up" inputmode="tel" value="${esc(e.phone)}" ${e.isNew ? '' : 'disabled'}>
+    ${own ? '' : `<span class="lbl">مكانه</span><div class="grid">${S.places.map(p => `<button class="pick${e.place === p ? ' on' : ''}" data-act="uplace" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div>`}
+    <label class="lbl" for="uk">${e.isNew ? 'رقم سري (4 أرقام)' : 'رقم سري جديد (سيبه فاضي لو مش هتغيّره)'}</label><input id="uk" inputmode="numeric" maxlength="8" autocomplete="off">
+    ${own || e.isNew ? '' : `<span class="lbl">شغّال؟</span><div class="seg"><button class="${e.active ? 'on' : ''}" data-act="uact" data-v="1">شغّال</button><button class="${!e.active ? 'on' : ''}" data-act="uact" data-v="0">موقوف</button></div>`}
+    <div class="row"><button class="go green" data-act="usave">${ic('check')} حفظ</button><button class="go ghost" data-act="ucancel">رجوع</button></div></div>`;
+  } else h += `<button class="go" data-act="unew">+ موظف جديد</button>`;
+  h += U.map(u => `<div class="card tap" data-act="uedit" data-v="${esc(u.phone)}"><div class="ch"><b>${esc(u.name)}</b><span class="${u.active ? 'ok' : 'bad'}">${u.role === 'owner' ? 'صاحب المكان' : u.active ? esc(u.place) : 'موقوف'}</span></div><div class="m" dir="ltr" style="text-align:right">${esc(u.phone)}</div></div>`).join('');
+  return h + `<button class="go ghost" data-act="logout" style="margin-top:30px">خروج</button>`;
+}
+
+function render() {
+  const a = document.activeElement;
+  if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && app.contains(a) && S) { deferred = true; return }
+  deferred = false;
+  $('#who').innerHTML = S ? `<span>${esc(S.me.name)}${S.me.place ? ' · ' + esc(S.me.place) : ''}</span><button class="chip" data-act="logout">خروج</button>` : '';
+  if (!tok || !S) { app.innerHTML = loginV(); return }
+  if (isOwner() && !['home', 'review', 'admin'].includes(screen)) screen = 'home';
+  if (!isOwner() && ['review', 'admin'].includes(screen)) screen = 'home';
+  if ((screen === 'request' || screen === 'send') && !draft) screen = 'home';
+  const V = { home: homeV, request: editV, send: editV, receive: recvV, orders: ordersV, review: reviewV, admin: adminV }[screen] || homeV;
+  app.innerHTML = V();
+}
+
+// ---------------- الضغطات ----------------
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, v = b.dataset.v, i = +b.dataset.i;
+  if (a !== 'cancelS' && a !== 'cancelR') arm = '';
+  switch (a) {
+    case 'login': case 'demo': case 'setup': return doLogin(a, v);
+    case 'logout': return logout();
+    case 'go':
+      if ((v === 'request' || v === 'send') && (!draft || draft.mode !== v || draft.requestId)) draft = { mode: v, to: '', items: [], requestId: null };
+      ask = false; edit = null; screen = v; scrollTo(0, 0); break;
+    case 'to': draft.to = v; break;
+    case 'add': draft.items.push({ product: v, kind: 'beans', kg: 1 }); ask = false; break;
+    case 'del': draft.items.splice(i, 1); ask = false; break;
+    case 'kind': draft.items[i].kind = v; ask = false; break;
+    case 'step': {
+      const d = +b.dataset.d, sc = b.dataset.sc;
+      if (sc === 'd') { const it = draft.items[i]; it.kg = Math.max(0.5, r2((+it.kg || 0) + d)); ask = false }
+      else if (recv[sc]) { recv[sc].kg[i] = Math.max(0, r2((+recv[sc].kg[i] || 0) + d)); recv[sc].ask = false }
+      break;
+    }
+    case 'ask': {
+      const err = draft.mode === 'send' && !draft.to ? 'اختار رايح لمين' : draft.items.some(x => !(x.kg > 0)) ? 'فيه وزن مش مظبوط' : draft.items.some(x => x.kg > 100) ? 'فيه وزن كبير قوي — اتأكد إنه بالكيلو' : '';
+      if (err) { toast(err, true); return }
+      ask = true; break;
+    }
+    case 'unask': ask = false; break;
+    case 'save': {
+      b.disabled = true;
+      const items = draft.items.map(x => ({ product: x.product, kind: x.kind, kg: r2(x.kg) }));
+      const ok = draft.mode === 'request'
+        ? await call('coffee_request', { p_items: items }, 'اتبعت الطلب ✓')
+        : await call('coffee_send', { p_to: draft.to, p_items: items, p_request: draft.requestId }, 'اتبعتت الشحنة ✓');
+      if (ok) { draft = null; ask = false; screen = 'home'; scrollTo(0, 0) }
+      break;
+    }
+    case 'rok': { const s = S.shipments.find(x => String(x.id) === v); if (s) { b.disabled = true; await call('coffee_receive', { p_id: s.id, p_recv: s.items.map(x => x.kg) }, 'اتسجل الاستلام ✓') } break }
+    case 'redit': { const s = S.shipments.find(x => String(x.id) === v); if (s) recv[v] = { kg: s.items.map(x => x.kg), ask: false }; break }
+    case 'rcancel': delete recv[v]; break;
+    case 'rask': if (recv[v]) recv[v].ask = true; break;
+    case 'runask': if (recv[v]) recv[v].ask = false; break;
+    case 'rsave': { b.disabled = true; if (await call('coffee_receive', { p_id: +v, p_recv: recv[v].kg.map(r2) }, 'اتسجل الاستلام ✓')) delete recv[v]; break }
+    case 'fill': { const r = S.requests.find(x => String(x.id) === v); if (r) { draft = { mode: 'send', to: r.from_place, items: r.items.map(x => ({ ...x })), requestId: r.id }; ask = false; screen = 'send'; scrollTo(0, 0) } break }
+    case 'cancelS': case 'cancelR': {
+      const key = (a === 'cancelS' ? 'S' : 'R') + v;
+      if (arm !== key) { arm = key; break }
+      arm = ''; b.disabled = true;
+      await call(a === 'cancelS' ? 'coffee_cancel_ship' : 'coffee_cancel_request', { p_id: +v }, a === 'cancelS' ? 'اتلغت الشحنة' : 'اتلغى الطلب');
+      break;
+    }
+    case 'per': period = v; await refresh(); return;
+    case 'open': open = open === v ? '' : v; break;
+    case 'saveS': {
+      const lines = id => [...new Set($(id).value.split('\n').map(s => s.trim()).filter(Boolean))];
+      await call('coffee_admin_settings', { p_places: lines('#sP'), p_products: lines('#sR') }, 'اتحفظ ✓'); break;
+    }
+    case 'unew': edit = { isNew: true, name: '', phone: '', place: '', active: true, role: 'staff' }; break;
+    case 'uedit': { const u = (S.users || []).find(x => x.phone === v); if (u) { edit = { ...u, isNew: false }; scrollTo(0, 0) } break }
+    case 'ucancel': edit = null; break;
+    case 'uplace': keepEdit(); edit.place = v; break;
+    case 'uact': keepEdit(); edit.active = v === '1'; break;
+    case 'usave': {
+      keepEdit();
+      const pin = digits($('#uk').value);
+      if (!edit.name.trim()) { toast('اكتب الاسم', true); return }
+      if (digits(edit.phone).length < 8) { toast('رقم التليفون مش مظبوط', true); return }
+      if (edit.role !== 'owner' && !edit.place) { toast('اختار مكانه', true); return }
+      if ((edit.isNew || pin) && (pin.length < 4 || pin.length > 8)) { toast('الرقم السري 4 أرقام', true); return }
+      if (await call('coffee_admin_user', { p_phone: digits(edit.phone), p_name: edit.name.trim(), p_place: edit.place, p_pin: pin, p_active: edit.active }, 'اتحفظ ✓')) edit = null;
+      break;
+    }
+  }
+  render();
+});
+function keepEdit() { if (!edit) return; const n = $('#un'), p = $('#up'); if (n) edit.name = n.value; if (p && !p.disabled) edit.phone = p.value }
+
+app.addEventListener('input', e => {
+  const t = e.target; if (!t.classList.contains('kg')) return;
+  const n = num(t.value), i = +t.dataset.i, sc = t.dataset.sc; if (!(n >= 0)) return;
+  if (sc === 'd') { draft.items[i].kg = r2(n); ask = false } else if (recv[sc]) { recv[sc].kg[i] = r2(n); recv[sc].ask = false }
+});
+app.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'lk' || e.target.id === 'lp')) doLogin(needSetup ? 'setup' : 'login') });
+
+async function doLogin(kind, demoPhone) {
+  const le = $('#le'), phone = demoPhone || digits($('#lp')?.value), pin = demoPhone ? '1234' : digits($('#lk')?.value);
+  if (le) le.textContent = '';
+  if (phone.length < 8) { if (le) le.textContent = 'اكتب رقم التليفون.'; return }
+  if (pin.length < 4) { if (le) le.textContent = 'الرقم السري 4 أرقام.'; return }
+  try {
+    const r = kind === 'setup' ? await rpc('coffee_setup', { p_name: $('#sn').value.trim(), p_phone: phone, p_pin: pin }) : await rpc('coffee_login', { p_phone: phone, p_pin: pin });
+    if (!r.ok) { if (le) le.textContent = r.locked ? 'غلطت كتير. استنى 10 دقايق.' : kind === 'setup' ? 'اكتب اسمك ورقم تليفون صح ورقم سري 4 أرقام.' : 'التليفون أو الرقم السري غلط.'; return }
+    tok = r.token; store(TK, tok); needSetup = false; screen = 'home'; await refresh();
+  } catch (e) { if (le) le.textContent = 'مفيش نت. جرّب تاني.' }
+}
+
+setInterval(() => { if (tok && !busy && document.visibilityState === 'visible') refresh() }, 20000);
+document.addEventListener('visibilitychange', () => { if (tok && document.visibilityState === 'visible') refresh() });
+
+// ---------------- نسخة التجربة (?demo) — كل حاجة على الجهاز ده بس ----------------
+function demoDb() {
+  let d; try { d = JSON.parse(localStorage.getItem('coffee_demo_db')) } catch (e) { }
+  if (!d) {
+    const h = 36e5, now = Date.now();
+    d = { places: ['المطحنة', 'فرع 1', 'فرع 2', 'فرع 3'], products: ['برازيلي', 'كولومبي', 'حبشي', 'خلطة البيت'], seq: 10, sessions: {},
+      users: [{ phone: '01000000000', name: 'صاحب المكان', place: '', role: 'owner', active: true }, { phone: '01011111111', name: 'أحمد', place: 'المطحنة', role: 'staff', active: true }, { phone: '01022222222', name: 'محمود', place: 'فرع 1', role: 'staff', active: true }, { phone: '01033333333', name: 'كريم', place: 'فرع 2', role: 'staff', active: true }, { phone: '01044444444', name: 'سعيد', place: 'فرع 3', role: 'staff', active: true }],
+      requests: [{ id: 1, from_place: 'فرع 2', items: [{ product: 'برازيلي', kind: 'ground', kg: 3 }, { product: 'حبشي', kind: 'beans', kg: 2 }], by_user: 'كريم', at: new Date(now - 2 * h).toISOString(), status: 'open' }],
+      shipments: [{ id: 2, from_place: 'المطحنة', to_place: 'فرع 1', items: [{ product: 'برازيلي', kind: 'beans', kg: 5 }, { product: 'خلطة البيت', kind: 'ground', kg: 2 }], sender: 'أحمد', sent_at: new Date(now - 26 * h).toISOString(), status: 'received', recv: [5, 1.5], receiver: 'محمود', recv_at: new Date(now - 24 * h).toISOString() },
+        { id: 3, from_place: 'المطحنة', to_place: 'فرع 3', items: [{ product: 'كولومبي', kind: 'beans', kg: 4 }], sender: 'أحمد', sent_at: new Date(now - h).toISOString(), status: 'sent' }] };
+  }
+  return d;
+}
+function demoUsers() { return demoDb().users.filter(u => u.active) }
+function demoRpc(name, a) {
+  const d = demoDb(), save = () => localStorage.setItem('coffee_demo_db', JSON.stringify(d)), nowIso = () => new Date().toISOString();
+  const u = d.users.find(x => x.phone === d.sessions[a.p_token] && x.active);
+  const bad = e => ({ ok: false, error: e });
+  const okItems = it => Array.isArray(it) && it.length && it.every(x => d.products.includes(x.product) && KIND[x.kind] && x.kg > 0 && x.kg <= 100);
+  switch (name) {
+    case 'coffee_needs_setup': return false;
+    case 'coffee_login': { const x = d.users.find(x => x.phone === a.p_phone && x.active); if (!x || a.p_pin !== '1234') return { ok: false }; const t = 'demo' + Math.random(); d.sessions[t] = x.phone; save(); return { ok: true, token: t } }
+    case 'coffee_logout': delete d.sessions[a.p_token]; save(); return { ok: true };
+    case 'coffee_state': if (!u) return { ok: false }; {
+      const since = Date.now() - (a.p_days || 7) * 864e5, own = u.role === 'owner', roastP = d.places[0];
+      const sh = d.shipments.filter(s => own ? (new Date(s.sent_at) >= since || s.status === 'sent') : ((s.to_place === u.place || s.from_place === u.place) && (s.status === 'sent' || Date.now() - new Date(s.sent_at) < 7 * 864e5))).sort((x, y) => y.id - x.id);
+      const rq = d.requests.filter(r => own ? (new Date(r.at) >= since || r.status === 'open') : ((r.from_place === u.place && (r.status === 'open' || Date.now() - new Date(r.at) < 7 * 864e5)) || (u.place === roastP && r.status === 'open'))).sort((x, y) => y.id - x.id);
+      return { ok: true, me: { name: u.name, role: u.role, place: u.place, phone: u.phone }, places: d.places, products: d.products, requests: rq, shipments: sh, users: own ? d.users : undefined };
+    }
+    case 'coffee_request': if (!u || u.role !== 'staff') return bad('auth'); if (u.place === d.places[0]) return bad('roast'); if (!okItems(a.p_items)) return bad('items'); d.requests.push({ id: ++d.seq, from_place: u.place, items: a.p_items, by_user: u.name, at: nowIso(), status: 'open' }); save(); return { ok: true };
+    case 'coffee_send': { if (!u || u.role !== 'staff') return bad('auth'); if (!d.places.includes(a.p_to) || a.p_to === u.place) return bad('to'); if (!okItems(a.p_items)) return bad('items');
+      let r = null; if (a.p_request) { r = d.requests.find(x => x.id === a.p_request); if (!r || r.status !== 'open' || r.from_place !== a.p_to) return bad('request') }
+      const id = ++d.seq; d.shipments.push({ id, from_place: u.place, to_place: a.p_to, items: a.p_items, request_id: a.p_request || null, sender: u.name, sent_at: nowIso(), status: 'sent' });
+      if (r) Object.assign(r, { status: 'sent', shipment_id: id }); save(); return { ok: true } }
+    case 'coffee_receive': { const s = d.shipments.find(x => x.id === a.p_id); if (!u || !s || s.to_place !== u.place || s.status !== 'sent') return bad('state'); if (a.p_recv.length !== s.items.length || a.p_recv.some(k => !(k >= 0 && k <= 100))) return bad('recv'); Object.assign(s, { status: 'received', recv: a.p_recv, receiver: u.name, recv_at: nowIso() }); save(); return { ok: true } }
+    case 'coffee_cancel_ship': { const s = d.shipments.find(x => x.id === a.p_id); if (!u || !s || s.from_place !== u.place || s.status !== 'sent') return bad('state'); Object.assign(s, { status: 'cancelled', cancelled_by: u.name }); const r = d.requests.find(x => x.id === s.request_id && x.status === 'sent'); if (r) r.status = 'open'; save(); return { ok: true } }
+    case 'coffee_cancel_request': { const r = d.requests.find(x => x.id === a.p_id); if (!u || !r || r.from_place !== u.place || r.status !== 'open') return bad('state'); r.status = 'cancelled'; save(); return { ok: true } }
+    case 'coffee_admin_settings': if (!u || u.role !== 'owner') return bad('auth'); if (a.p_places.length < 2) return bad('places'); if (!a.p_products.length) return bad('products'); d.places = a.p_places; d.products = a.p_products; save(); return { ok: true };
+    case 'coffee_admin_user': { if (!u || u.role !== 'owner') return bad('auth'); const t = d.users.find(x => x.phone === a.p_phone);
+      if (t && t.role === 'owner') { t.name = a.p_name; save(); return { ok: true } }
+      if (!d.places.includes(a.p_place)) return bad('place');
+      if (t) Object.assign(t, { name: a.p_name, place: a.p_place, active: a.p_active }); else { if (!a.p_pin) return bad('pin'); d.users.push({ phone: a.p_phone, name: a.p_name, place: a.p_place, role: 'staff', active: true }) }
+      save(); return { ok: true } }
+  }
+  return bad('auth');
+}
+
+// ---------------- البداية ----------------
+(async () => {
+  if (tok) { await refresh(); if (S) return }
+  try { needSetup = !DEMO && await rpc('coffee_needs_setup', {}) === true } catch (e) { }
+  render();
+})();
+}
+</script>
+</body>
+</html>
