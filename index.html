@@ -136,7 +136,10 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
                border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
 .video.thumb { padding: 12px 12px 16px; }
 .video.thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: var(--line); }
-.video.thumb .play { top: 26%; inset-inline-start: 50%; transform: translateX(50%); box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.video.thumb .play { top: 22px; inset-inline-start: auto; inset-inline-end: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.vgroup { font-family: var(--display); font-size: 1.25rem; font-weight: 800; margin-top: 28px; color: var(--gold); scroll-margin-top: 20px; }
+.vgroup + .videos { margin-top: 14px; }
+@media (max-width: 520px) { .videos.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .videos.steps .video.thumb { padding: 8px 8px 12px; } .videos.steps .video strong { font-size: .95rem; } .videos.steps .play { width: 38px; height: 38px; } }
 .video.soon { cursor: default; }
 .video.soon .play { background: var(--line); }
 .video.soon::before { content: "قريبًا"; position: absolute; top: 18px; inset-inline-end: 18px; font-size: .8rem; font-weight: 600;
@@ -256,6 +259,29 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   </div>
 </section>
 
+<section id="videos">
+  <div class="wrap">
+    <div class="eyebrow">فيديوهات SENERO</div>
+    <h2>شوف واتعلّم بالفيديو</h2>
+    <p class="apps-lead">مترتبة خطوة بخطوة: ابدأ بفيديو التعريف، وبعدين الشرح بالترتيب من التسطيب لحد الإعدادات. كل فيديو قصير وبيفتح على الموبايل.</p>
+    <h3 class="vgroup">تعرّف على البرنامج</h3>
+    <div class="videos">
+      <a class="video thumb" href="videos/senero-apps.mp4" target="_blank" rel="noopener"><img src="images/senero-apps-cover.jpg" width="640" height="360" loading="lazy" decoding="async" alt="البرنامج الرئيسي والبرامج الفرعية"><span class="play" aria-hidden="true"></span><strong>البرنامج الرئيسي والبرامج الفرعية</strong><small>دقيقة و20 ثانية · تيك أواي وصالة ودليفري وتقفيل</small></a>
+      <a class="video thumb" href="https://youtu.be/0bpg5vzPaFA" target="_blank" rel="noopener"><img src="images/videos/tour.jpg" width="640" height="360" loading="lazy" decoding="async" alt="جولة في البرنامج"><span class="play" aria-hidden="true"></span><strong>جولة في البرنامج</strong><small>دقيقتين · على يوتيوب</small></a>
+    </div>
+    <h3 class="vgroup" id="manual-videos">الشرح خطوة بخطوة</h3>
+    <div class="videos steps">
+      <a class="video thumb" href="videos/manual-1.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-1.jpg" width="640" height="360" loading="lazy" decoding="async" alt="1. التسطيب وأول تشغيل"><span class="play" aria-hidden="true"></span><strong>1. التسطيب وأول تشغيل</strong><small>دقيقة و14 ثانية</small></a>
+      <a class="video thumb" href="videos/manual-2.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-2.jpg" width="640" height="360" loading="lazy" decoding="async" alt="2. الدخول والشاشة الرئيسية"><span class="play" aria-hidden="true"></span><strong>2. الدخول والشاشة الرئيسية</strong><small>46 ثانية</small></a>
+      <a class="video thumb" href="videos/manual-3.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-3.jpg" width="640" height="360" loading="lazy" decoding="async" alt="3. الوردية: فتح وتقفيل"><span class="play" aria-hidden="true"></span><strong>3. الوردية: فتح وتقفيل</strong><small>دقيقة و9 ثواني</small></a>
+      <a class="video thumb" href="videos/manual-4.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-4.jpg" width="640" height="360" loading="lazy" decoding="async" alt="4. البيع: تيك أواي وصالة ودليفري"><span class="play" aria-hidden="true"></span><strong>4. البيع: تيك أواي وصالة ودليفري</strong><small>4 دقايق و44 ثانية</small></a>
+      <a class="video thumb" href="videos/manual-5.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-5.jpg" width="640" height="360" loading="lazy" decoding="async" alt="5. المصروفات والمرتجع والسلف والحضور"><span class="play" aria-hidden="true"></span><strong>5. المصروفات والمرتجع والسلف والحضور</strong><small>دقيقة و19 ثانية</small></a>
+      <a class="video thumb" href="videos/manual-6.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-6.jpg" width="640" height="360" loading="lazy" decoding="async" alt="6. التقارير والنسخ الاحتياطي والاشتراك"><span class="play" aria-hidden="true"></span><strong>6. التقارير والنسخ الاحتياطي والاشتراك</strong><small>52 ثانية</small></a>
+      <a class="video thumb" href="videos/manual-7.mp4" target="_blank" rel="noopener"><img src="images/videos/manual-7.jpg" width="640" height="360" loading="lazy" decoding="async" alt="7. الإعدادات"><span class="play" aria-hidden="true"></span><strong>7. الإعدادات</strong><small>دقيقة و46 ثانية</small></a>
+    </div>
+  </div>
+</section>
+
 <section id="apps" style="padding-bottom:0">
   <div class="wrap">
     <div class="eyebrow">برنامج رئيسي + برامج فرعية</div>
@@ -290,15 +316,6 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
       <div class="app" style="--c:#f59e0b"><h3>أبلكيشن الطيار (الدليفري)</h3><p>الطيار يشوف طلباته على موبايله ويدوس "وصلت" و"سلّمت".</p><a href="driver/">افتح الأبلكيشن</a></div>
       <div class="app" style="--c:#ef4444"><h3>رقم المتصل (SENERO Caller)</h3><p>رقم اللي بيرن على موبايل المحل يظهر على الكاشير وتفتح الدليفري برقمه.</p><a href="download/SENERO-Caller.apk" download>تحميل التطبيق (أندرويد)</a></div>
     </div>
-  </div>
-</section>
-
-<section style="padding-bottom:0">
-  <div class="wrap">
-    <div class="eyebrow">فيديو دقيقتين</div>
-    <h2>شوف البرنامج وهو شغال</h2>
-    <div class="promo"><iframe src="https://www.youtube-nocookie.com/embed/0bpg5vzPaFA?rel=0" title="فيديو تعريفي: تيك أواي وصالة ودليفري ومصروفات وتقفيل وردية" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    <a class="yt" href="https://youtu.be/0bpg5vzPaFA" target="_blank" rel="noopener">شوفه على يوتيوب</a>
   </div>
 </section>
 
@@ -360,39 +377,6 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
   </div>
 </section>
 
-<section id="manual-videos" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">فيديو الشرح</div>
-    <h2>الدليل كله في 7 فيديوهات قصيرة</h2>
-    <div class="videos">
-      <a class="video" href="videos/manual-1.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>1. التسطيب وأول تشغيل</strong><small>دقيقة و14 ثانية · فيديو طولي للموبايل</small></a>
-      <a class="video" href="videos/manual-2.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>2. الدخول والشاشة الرئيسية</strong><small>46 ثانية · فيديو طولي للموبايل</small></a>
-      <a class="video" href="videos/manual-3.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>3. الوردية: فتح وتقفيل</strong><small>دقيقة و9 ثواني · فيديو طولي للموبايل</small></a>
-      <a class="video" href="videos/manual-4.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>4. البيع: تيك أواي وصالة ودليفري</strong><small>4 دقايق و44 ثانية · فيديو طولي للموبايل</small></a>
-      <a class="video" href="videos/manual-5.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>5. المصروفات والمرتجع والسلف والحضور</strong><small>دقيقة و19 ثانية · فيديو طولي للموبايل</small></a>
-      <a class="video" href="videos/manual-6.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>6. التقارير والنسخ الاحتياطي والاشتراك</strong><small>52 ثانية · فيديو طولي للموبايل</small></a>
-      <a class="video" href="videos/manual-7.mp4" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>7. الإعدادات</strong><small>دقيقة و46 ثانية · فيديو طولي للموبايل</small></a>
-    </div>
-  </div>
-</section>
-
-<section id="videos">
-  <div class="wrap">
-    <div class="eyebrow">فيديوهات شرح قصيرة</div>
-    <h2>اتعلّم البرنامج في دقايق</h2>
-    <div class="videos">
-      <!-- لما الفيديو يترفع على يوتيوب: حط اللينك في href وامسح class="soon" -->
-      <a class="video thumb" href="videos/senero-apps.mp4" target="_blank" rel="noopener"><img src="images/senero-apps-cover.jpg" width="640" height="360" loading="lazy" decoding="async" alt="SENERO: برنامج رئيسي على ويندوز وبرامج فرعية"><span class="play" aria-hidden="true"></span><strong>البرنامج الرئيسي والبرامج الفرعية</strong><small>دقيقة و20 ثانية · تيك أواي وصالة ودليفري وتقفيل</small></a>
-      <a class="video" href="https://youtu.be/0bpg5vzPaFA" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>جولة في البرنامج</strong><small>دقيقتين</small></a>
-      <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>تسطيب البرنامج</strong><small>دقيقتين</small></a>
-      <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>فتح وردية وأول فاتورة</strong><small>دقيقتين</small></a>
-      <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>إضافة الأصناف والأسعار</strong><small>3 دقايق</small></a>
-      <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>الطاولات والنقل والضم</strong><small>3 دقايق</small></a>
-      <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>تقفيل الوردية</strong><small>دقيقتين</small></a>
-      <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>إزاي تطلب مساعدة بـ AnyDesk</strong><small>دقيقة</small></a>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="support">
   <div class="wrap support">
