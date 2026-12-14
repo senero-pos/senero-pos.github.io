@@ -175,6 +175,35 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 .visits[hidden] { display: none; }
 .top .wrap { flex-wrap: wrap; }
 @media (max-width: 760px) { .manual-box { grid-template-columns: 1fr; } }
+/* ---- البرنامج الرئيسي + البرامج الفرعية ---- */
+.apps-lead { color: var(--muted); margin-top: 12px; max-width: 70ch; }
+.apps-anim { display: block; width: 100%; max-width: 520px; height: auto; margin: 20px auto 8px; overflow: visible; }
+.apps-anim .t { fill: var(--fg); font-family: var(--display); font-size: 14px; font-weight: 700; text-anchor: middle; }
+.apps-anim .t.main { fill: #38bdf8; font-size: 15px; font-weight: 800; }
+.apps-anim .ln path { fill: none; stroke: #38bdf8; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 3 9; opacity: .9; }
+.apps-anim .pulse { fill: #38bdf8; opacity: .12; transform-origin: 200px 135px; }
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.app { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 12px; padding: 16px; }
+.app h3 { font-size: 1.08rem; font-weight: 800; }
+.app p { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+.app a { display: inline-block; margin-top: 8px; color: var(--gold); font-weight: 700; }
+.app .new { background: var(--green); color: #fff; font-size: .72rem; padding: 1px 8px; border-radius: 99px; vertical-align: middle; margin-inline-start: 4px; }
+@media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .apps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .apps-anim .n, .apps-anim .ln path { opacity: 0; animation: appIn .6s ease forwards; }
+  .apps-anim .n1, .apps-anim .l1 { animation-delay: .3s; }
+  .apps-anim .n2, .apps-anim .l2 { animation-delay: .9s; }
+  .apps-anim .n3, .apps-anim .l3 { animation-delay: 1.5s; }
+  .apps-anim .n4, .apps-anim .l4 { animation-delay: 2.1s; }
+  .apps-anim .ln path { animation: appIn .6s ease forwards, appFlow 1.2s linear infinite; }
+  .apps-anim .l1 { animation-delay: .3s, .3s; } .apps-anim .l2 { animation-delay: .9s, .9s; }
+  .apps-anim .l3 { animation-delay: 1.5s, 1.5s; } .apps-anim .l4 { animation-delay: 2.1s, 2.1s; }
+  .apps-anim .pulse { animation: appPulse 2.4s ease-in-out infinite; }
+}
+@keyframes appIn { to { opacity: .9; } }
+@keyframes appFlow { to { stroke-dashoffset: -12; } }
+@keyframes appPulse { 0%, 100% { transform: scale(1); opacity: .12; } 50% { transform: scale(1.15); opacity: .22; } }
 </style>
 </head>
 <body>
@@ -221,6 +250,43 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
       </a>
     </div>
     <p class="applink" style="margin-top:12px;text-align:center;color:var(--muted);font-size:.95rem">📱 <a href="download/SENERO-Caller.apk" download style="color:var(--gold);font-weight:700">تطبيق رقم المتصل (أندرويد)</a> · بيطلّع رقم اللي بيرن على موبايل المحل في البرنامج</p>
+  </div>
+</section>
+
+<section id="apps" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow">برنامج رئيسي + برامج فرعية</div>
+    <h2>SENERO = برنامج كاشير رئيسي <span style="color:var(--gold)">+ برامج فرعية بتكمّله</span></h2>
+    <p class="apps-lead">البرنامج الرئيسي على جهاز الكاشير (ويندوز) هو قلب المحل: البيع والطاولات والدليفري والمطبخ والتقارير. وحواليه برامج فرعية مجانية بتشتغل معاه:</p>
+    <svg class="apps-anim" viewBox="0 0 400 270" role="img" aria-label="جهاز الكاشير في النص، وحواليه موبايل الويتر وأبلكيشن صاحب المحل وأبلكيشن الطيار ورقم المتصل متوصلين بيه">
+      <g class="ln">
+        <path class="l1" d="M92 62 L158 112"/>
+        <path class="l2" d="M308 62 L242 112"/>
+        <path class="l3" d="M92 208 L158 158"/>
+        <path class="l4" d="M308 208 L242 158"/>
+      </g>
+      <g class="core">
+        <circle class="pulse" cx="200" cy="135" r="46"/>
+        <rect x="160" y="104" width="80" height="54" rx="7" fill="#131d33" stroke="#38bdf8" stroke-width="3"/>
+        <rect x="167" y="111" width="66" height="40" rx="3" fill="#0b1220"/>
+        <rect x="172" y="117" width="26" height="8" rx="2" fill="#2563eb"/>
+        <rect x="202" y="117" width="26" height="8" rx="2" fill="#16a34a"/>
+        <rect x="172" y="130" width="56" height="5" rx="2" fill="#24314d"/>
+        <rect x="172" y="139" width="40" height="5" rx="2" fill="#fbbf24"/>
+        <path d="M190 158 h20 l4 10 h-28 z" fill="#38bdf8"/>
+        <text x="200" y="190" class="t main">SENERO الكاشير</text>
+      </g>
+      <g class="n n1"><circle cx="70" cy="45" r="27" fill="#131d33" stroke="#22c55e" stroke-width="3"/><rect x="61" y="30" width="18" height="30" rx="4" fill="none" stroke="#e8eefb" stroke-width="2.5"/><circle cx="70" cy="55" r="1.8" fill="#e8eefb"/><text x="70" y="90" class="t">موبايل الويتر</text></g>
+      <g class="n n2"><circle cx="330" cy="45" r="27" fill="#131d33" stroke="#fbbf24" stroke-width="3"/><path d="M318 58 v-8 M326 58 v-14 M334 58 v-10 M342 58 v-20" stroke="#e8eefb" stroke-width="4" stroke-linecap="round"/><text x="330" y="90" class="t">صاحب المحل</text></g>
+      <g class="n n3"><circle cx="70" cy="225" r="27" fill="#131d33" stroke="#f59e0b" stroke-width="3"/><circle cx="60" cy="233" r="5" fill="none" stroke="#e8eefb" stroke-width="2.5"/><circle cx="80" cy="233" r="5" fill="none" stroke="#e8eefb" stroke-width="2.5"/><path d="M60 233 l7 -11 h8 l5 11 M67 222 h-5" fill="none" stroke="#e8eefb" stroke-width="2.5" stroke-linejoin="round"/><text x="70" y="267" class="t">الطيار</text></g>
+      <g class="n n4"><circle cx="330" cy="225" r="27" fill="#131d33" stroke="#ef4444" stroke-width="3"/><path d="M320 214 c2 -2 5 -2 6 1 l2 5 c1 2 0 4 -2 5 l-2 1 c2 5 5 8 10 10 l1 -2 c1 -2 3 -3 5 -2 l5 2 c3 1 3 4 1 6 l-3 3 c-12 1 -27 -14 -26 -26 z" fill="#e8eefb"/><text x="330" y="267" class="t">رقم المتصل</text></g>
+    </svg>
+    <div class="apps">
+      <div class="app" style="--c:#22c55e"><h3>موبايل الويتر <b class="new">جديد</b></h3><p>الويتر يطلب من موبايله على نفس الراوتر، والطلب يوصل للمطبخ والكاشير. من غير تسطيب.</p></div>
+      <div class="app" style="--c:#fbbf24"><h3>أبلكيشن صاحب المحل</h3><p>تتابع مبيعاتك وتعدّل الأسعار من موبايلك.</p><a href="owner/">افتح الأبلكيشن</a></div>
+      <div class="app" style="--c:#f59e0b"><h3>أبلكيشن الطيار (الدليفري)</h3><p>الطيار يشوف طلباته على موبايله ويدوس "وصلت" و"سلّمت".</p><a href="driver/">افتح الأبلكيشن</a></div>
+      <div class="app" style="--c:#ef4444"><h3>رقم المتصل (SENERO Caller)</h3><p>رقم اللي بيرن على موبايل المحل يظهر على الكاشير وتفتح الدليفري برقمه.</p><a href="download/SENERO-Caller.apk" download>تحميل التطبيق (أندرويد)</a></div>
+    </div>
   </div>
 </section>
 

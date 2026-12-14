@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.10",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.10",
-    "sha256":  "499d2d0d0362a4b6a82fa7caf6bf7c1696bb28c00f543d20e0d7c295f15cd8a2",
+    "version":  "1.0.11",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.11",
+    "sha256":  "55c411523a0bef44a930ae250f939f4c4ffe4011f191c7bbf73fb543e45644b7",
     "size_mb":  47,
-    "notes":  "ميزان الباركود: الكاشير يعمل سكان لملصق الميزان والصنف ينزل بوزنه وسعره لوحده. بيشتغل مع أكتر من ميزان (CAS وDIGI وMettler وACLAS أو شكل مخصص)، ويتظبط من زرار \"ميزان الباركود\" في شاشة الأصناف. لو مش بتستخدم ميزان مفيش أي حاجة اتغيرت."
+    "notes":  "موبايل الويتر: الويتر يطلب من موبايله على نفس الراوتر (إعدادات الجهاز ← موبايل الويتر)"
 }
