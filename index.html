@@ -134,6 +134,9 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 .play { position: absolute; top: 18px; inset-inline-start: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); }
 .play::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-40%, -50%);
                border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+.video.thumb { padding: 12px 12px 16px; }
+.video.thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: var(--line); }
+.video.thumb .play { top: 26%; inset-inline-start: 50%; transform: translateX(50%); box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 .video.soon { cursor: default; }
 .video.soon .play { background: var(--line); }
 .video.soon::before { content: "قريبًا"; position: absolute; top: 18px; inset-inline-end: 18px; font-size: .8rem; font-weight: 600;
@@ -379,6 +382,7 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
     <h2>اتعلّم البرنامج في دقايق</h2>
     <div class="videos">
       <!-- لما الفيديو يترفع على يوتيوب: حط اللينك في href وامسح class="soon" -->
+      <a class="video thumb" href="videos/senero-apps.mp4" target="_blank" rel="noopener"><img src="images/senero-apps-cover.jpg" width="640" height="360" loading="lazy" decoding="async" alt="SENERO: برنامج رئيسي على ويندوز وبرامج فرعية"><span class="play" aria-hidden="true"></span><strong>البرنامج الرئيسي والبرامج الفرعية</strong><small>دقيقة و20 ثانية · تيك أواي وصالة ودليفري وتقفيل</small></a>
       <a class="video" href="https://youtu.be/0bpg5vzPaFA" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><strong>جولة في البرنامج</strong><small>دقيقتين</small></a>
       <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>تسطيب البرنامج</strong><small>دقيقتين</small></a>
       <a class="video soon" href="#videos"><span class="play" aria-hidden="true"></span><strong>فتح وردية وأول فاتورة</strong><small>دقيقتين</small></a>
