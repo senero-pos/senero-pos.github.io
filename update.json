@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.12",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.12",
-    "sha256":  "7d78deeca7517a017f9c5c749e7420b1846c26e3561804c7a61b251af5c4b362",
+    "version":  "1.0.13",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.13",
+    "sha256":  "1ca202ea256ceb341cff4362d03ef8b739fdd0a7f0738f3afc25049e78ea0614",
     "size_mb":  48,
-    "notes":  "المخزن والموردين الجديد (شرا، جرد، صرف وهالك، تكلفة الأكلات) · أوردرات طلبات بأسعارها (تشغيلها من إعدادات المطعم) · إخفاء اسم المطعم من البون · الوردية بحد أقصى 1000 فاتورة"
+    "notes":  "تصليح شكل شاشات المخزن: ترتيب الكميات، وكروت الأصناف بقت باينة"
 }
