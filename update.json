@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.14",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.14",
-    "sha256":  "a05acdb6139bdea1d73efa0823a8a070688f50dbd313c18412dcf39f667c202f",
+    "version":  "1.0.15",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.15",
+    "sha256":  "5f44275cdec42a41b84a69f4786217230ffb3576123ba03bb56ecb4f4e70d9f9",
     "size_mb":  48,
-    "notes":  "تحديث تأمين: حماية أقوى لسجل التعديلات، وتأمين إضافي للبرنامج."
+    "notes":  "العروض والخصومات: خصم بنسبة أو مبلغ، سعر خاص، اشتري وخد هدية، وكومبو، بالأيام والساعات. مقفولة لحد ما تشغّلها من إعدادات المطعم."
 }
