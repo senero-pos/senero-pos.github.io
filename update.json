@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.13",
-    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.13",
-    "sha256":  "1ca202ea256ceb341cff4362d03ef8b739fdd0a7f0738f3afc25049e78ea0614",
+    "version":  "1.0.14",
+    "url":  "https://senero-pos.github.io/download/SeneroSetup.exe?v=1.0.14",
+    "sha256":  "a05acdb6139bdea1d73efa0823a8a070688f50dbd313c18412dcf39f667c202f",
     "size_mb":  48,
-    "notes":  "تصليح شكل شاشات المخزن: ترتيب الكميات، وكروت الأصناف بقت باينة"
+    "notes":  "تحديث تأمين: حماية أقوى لسجل التعديلات، وتأمين إضافي للبرنامج."
 }
