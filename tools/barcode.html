@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عمل باركود مجاني وطباعة ستيكرات الأسعار للمنتجات | SENERO</title>
+<meta name="claude:search" content="اعمل باركود لمنتجاتك مجاناً واطبع ستيكرات أسعار على طابعة الباركود أو على ورق A4. اكتب اسم المنتج والكود والسعر، أو سيب الكود والأداة تعمله. بيدعم EAN-13 وCode 128.">
+<meta name="description" content="اعمل باركود لمنتجاتك مجاناً واطبع ستيكرات أسعار على طابعة الباركود أو على ورق A4. اكتب اسم المنتج والكود والسعر، أو سيب الكود والأداة تعمله. بيدعم EAN-13 وCode 128.">
+<meta property="og:title" content="عمل باركود مجاني وطباعة ستيكرات الأسعار للمنتجات | SENERO">
+<meta property="og:description" content="اعمل باركود لمنتجاتك مجاناً واطبع ستيكرات أسعار على طابعة الباركود أو على ورق A4. اكتب اسم المنتج والكود والسعر، أو سيب الكود والأداة تعمله. بيدعم EAN-13 وCode 128.">
+<link rel="canonical" href="https://senero-pos.github.io/tools/barcode.html">
+<meta property="og:url" content="https://senero-pos.github.io/tools/barcode.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#0b1220">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "باركود وستيكرات أسعار", "url": "https://senero-pos.github.io/tools/barcode.html", "inLanguage": "ar", "description": "اعمل باركود لمنتجاتك مجاناً واطبع ستيكرات أسعار على طابعة الباركود أو على ورق A4. اكتب اسم المنتج والكود والسعر، أو سيب الكود والأداة تعمله. بيدعم EAN-13 وCode 128.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "SENERO", "url": "https://senero-pos.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SENERO", "item": "https://senero-pos.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أدوات مجانية", "item": "https://senero-pos.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "باركود وستيكرات أسعار", "item": "https://senero-pos.github.io/tools/barcode.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إيه الفرق بين EAN-13 وCode 128؟", "acceptedAnswer": {"@type": "Answer", "text": "EAN-13 هو الباركود اللي على منتجات السوبر ماركت (13 رقم). Code 128 بيقبل أرقام وحروف، وده المناسب لأكواد المحل الداخلية."}}, {"@type": "Question", "name": "الباركود بتاعي 12 رقم بس؟", "acceptedAnswer": {"@type": "Answer", "text": "الأداة بتحسب الرقم الـ 13 (رقم التحقق) لوحدها."}}, {"@type": "Question", "name": "الماسح مش بيقرا الستيكر؟", "acceptedAnswer": {"@type": "Answer", "text": "اتأكد إن الطباعة 100% من غير تصغير، وإن الستيكر مش صغير أوي على طول الكود. جرّب مقاس أكبر."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">SENERO <b>أدوات</b><small>مجانية لأصحاب المحلات</small></a>
+  <nav class="nav"><a href="qr.html">صانع QR</a><a href="percent.html">النسبة والخصم</a><a href="vat.html">القيمة المضافة <bdi>14%</bdi></a><a href="barcode.html" aria-current=page>باركود وستيكر سعر</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumb"><a href="index.html">الأدوات المجانية</a> / باركود وستيكر سعر</div>
+  <h1>باركود وستيكرات أسعار</h1>
+  <p>اكتب كل منتج في سطر: الاسم والكود والسعر. الأداة بتعمل الباركود وترتّب الستيكرات على المقاس اللي تختاره، وانت تطبع.</p>
+</div></section>
+
+<main class="wrap">
+<section class="tool">
+  <div class="card">
+    <label for="items">المنتجات (كل منتج في سطر: الاسم، الكود، السعر، عدد الستيكرات)</label>
+    <textarea id="items" rows="6" dir="auto">بسكويت شوكولاتة، 6223001234562، 12.50، 3
+عصير مانجا 1 لتر، 6224007654323، 35، 2
+شنطة هدايا، ، 20، 2</textarea>
+    <p class="hint">سيب الكود فاضي والأداة تعمل كود داخلي للمحل. ممكن تفصل بفاصلة أو بـ Tab، يعني تنسخ من إكسل على طول.</p>
+
+    <div class="row">
+      <div>
+        <label for="size">مقاس الستيكر</label>
+        <select id="size">
+          <option value="38x25">38 × 25 مم (طابعة باركود)</option>
+          <option value="40x30" selected>40 × 30 مم (طابعة باركود)</option>
+          <option value="50x30">50 × 30 مم (طابعة باركود)</option>
+          <option value="58x40">58 × 40 مم (طابعة باركود)</option>
+          <option value="a4">ورق A4 عادي (24 ستيكر في الورقة)</option>
+        </select>
+      </div>
+      <div>
+        <label for="shop">اسم المحل (اختياري)</label>
+        <input id="shop" dir="auto" placeholder="ماركت السعادة" value="ماركت السعادة">
+      </div>
+    </div>
+    <div class="row">
+      <div class="check"><input type="checkbox" id="showname" checked><label for="showname">اسم المنتج</label></div>
+      <div class="check"><input type="checkbox" id="showprice" checked><label for="showprice">السعر</label></div>
+      <div class="check"><input type="checkbox" id="shownum" checked><label for="shownum">الأرقام تحت الباركود</label></div>
+    </div>
+  </div>
+
+  <div class="card out">
+    <h3>شكل الستيكرات</h3>
+    <div id="sheet" class="sheet"></div>
+    <p class="hint" id="count"></p>
+    <div class="actions noprint">
+      <button type="button" class="go" id="pr">اطبع الستيكرات</button>
+      <button type="button" id="cp">انسخ الأكواد</button>
+    </div>
+    <div class="note" id="warn" hidden></div>
+  </div>
+</section>
+
+<section class="info">
+  <h2>نصايح قبل ما تطبع</h2>
+  <div class="grid">
+    <div class="card"><h3>طابعة الباركود</h3><p>اختار نفس مقاس الرول اللي في الطابعة، وفي شاشة الطباعة خلّي الهوامش "بدون" والمقاس 100%.</p></div>
+    <div class="card"><h3>ورق A4</h3><p>اشتري ورق ستيكر A4 مقسوم 24 (3 × 8)، واطبع على أي طابعة عادية.</p></div>
+    <div class="card"><h3>الكود الداخلي</h3><p>المنتج اللي ملوش باركود من المصنع، الأداة بتعمله كود Code 128 يبدأ بـ 99، وده للاستخدام جوه المحل بس.</p></div>
+  </div>
+  <div class="faq" style="margin-top:16px">
+    <details><summary>إيه الفرق بين EAN-13 وCode 128؟</summary><p>EAN-13 هو الباركود اللي على منتجات السوبر ماركت (13 رقم). Code 128 بيقبل أرقام وحروف، وده المناسب لأكواد المحل الداخلية.</p></details>
+    <details><summary>الباركود بتاعي 12 رقم بس؟</summary><p>الأداة بتحسب الرقم الـ 13 (رقم التحقق) لوحدها.</p></details>
+    <details><summary>الماسح مش بيقرا الستيكر؟</summary><p>اتأكد إن الطباعة 100% من غير تصغير، وإن الستيكر مش صغير أوي على طول الكود. جرّب مقاس أكبر.</p></details>
+  </div>
+</section>
+
+</main>
+
+<section class="cta"><div class="wrap">
+  <div><h2>عايز تبيع بالباركود بدل ما تكتب الأسعار؟</h2><p>شاشة السوبر ماركت في SENERO بتقرا الباركود والميزان، وبتجمع نفس الصنف، وبتطبع الفاتورة في ثانية.</p></div>
+  <a class="btn" href="https://senero-pos.github.io/">جرّب SENERO</a>
+</div></section>
+
+<section class="more"><div class="wrap">
+  <h2>أدوات تانية مجانية</h2>
+  <div class="grid"><a class="tile" style="--c:#2563eb" href="qr.html"><strong>صانع QR</strong><small>QR للينك والواي فاي والواتساب والمنيو</small></a><a class="tile" style="--c:#22c55e" href="percent.html"><strong>النسبة والخصم</strong><small>السعر بعد الخصم وأي نسبة مئوية</small></a><a class="tile" style="--c:#fbbf24" href="vat.html"><strong>القيمة المضافة <bdi>14%</bdi></strong><small>ضيف الضريبة على السعر أو طلّعها منه</small></a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>أدوات SENERO المجانية. كل الحسابات بتتعمل على جهازك، ومفيش أي بيانات بتتبعت لحد.</span>
+  <a href="https://senero-pos.github.io/">SENERO لإدارة المطاعم والمحلات</a>
+</div></footer>
+<script src="assets/common.js"></script>
+<script src="assets/jsbarcode.min.js"></script>
+<script src="assets/barcode.js"></script>
+
+<script type="module" src="assets/hot.js"></script>
+</body>
+</html>

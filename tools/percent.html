@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الخصم والنسبة المئوية: السعر بعد الخصم ونسبة الزيادة | SENERO</title>
+<meta name="claude:search" content="حاسبة نسبة مئوية بالعربي: السعر بعد الخصم، نسبة الخصم بين سعرين، كام في المية من رقم، وزيادة الأسعار بنسبة. بتحسب وانت بتكتب، ومعاها شرح بالأمثلة لأصحاب المحلات.">
+<meta name="description" content="حاسبة نسبة مئوية بالعربي: السعر بعد الخصم، نسبة الخصم بين سعرين، كام في المية من رقم، وزيادة الأسعار بنسبة. بتحسب وانت بتكتب، ومعاها شرح بالأمثلة لأصحاب المحلات.">
+<meta property="og:title" content="حاسبة الخصم والنسبة المئوية: السعر بعد الخصم ونسبة الزيادة | SENERO">
+<meta property="og:description" content="حاسبة نسبة مئوية بالعربي: السعر بعد الخصم، نسبة الخصم بين سعرين، كام في المية من رقم، وزيادة الأسعار بنسبة. بتحسب وانت بتكتب، ومعاها شرح بالأمثلة لأصحاب المحلات.">
+<link rel="canonical" href="https://senero-pos.github.io/tools/percent.html">
+<meta property="og:url" content="https://senero-pos.github.io/tools/percent.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#0b1220">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "حاسبة الخصم والنسبة المئوية", "url": "https://senero-pos.github.io/tools/percent.html", "inLanguage": "ar", "description": "حاسبة نسبة مئوية بالعربي: السعر بعد الخصم، نسبة الخصم بين سعرين، كام في المية من رقم، وزيادة الأسعار بنسبة. بتحسب وانت بتكتب، ومعاها شرح بالأمثلة لأصحاب المحلات.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "SENERO", "url": "https://senero-pos.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SENERO", "item": "https://senero-pos.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أدوات مجانية", "item": "https://senero-pos.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة الخصم والنسبة المئوية", "item": "https://senero-pos.github.io/tools/percent.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "لو عملت خصم 20% ورجّعت السعر بزيادة 20%، هرجع لنفس السعر؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. 100 بخصم 20% تبقى 80، و80 زيادة 20% تبقى 96 بس. عشان ترجع لـ 100 محتاج تزوّد 25%."}}, {"@type": "Question", "name": "الخصم بيتحسب قبل الضريبة ولا بعدها؟", "acceptedAnswer": {"@type": "Answer", "text": "غالباً الخصم بيتحسب على سعر الصنف الأول، وبعدين الضريبة على اللي فاضل. احسب الضريبة من حاسبة القيمة المضافة."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">SENERO <b>أدوات</b><small>مجانية لأصحاب المحلات</small></a>
+  <nav class="nav"><a href="qr.html">صانع QR</a><a href="percent.html" aria-current=page>النسبة والخصم</a><a href="vat.html">القيمة المضافة <bdi>14%</bdi></a><a href="barcode.html">باركود وستيكر سعر</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumb"><a href="index.html">الأدوات المجانية</a> / النسبة والخصم</div>
+  <h1>حاسبة الخصم والنسبة المئوية</h1>
+  <p>اختار اللي عايز تحسبه واكتب الأرقام، والنتيجة بتطلع وانت بتكتب. مفيدة في العروض وتغيير الأسعار.</p>
+</div></section>
+
+<main class="wrap">
+<section class="tool">
+  <div class="card">
+    <div class="tabs" role="group" aria-label="نوع الحساب" id="modes">
+      <button type="button" data-m="after" aria-pressed="true">السعر بعد الخصم</button>
+      <button type="button" data-m="rate">نسبة الخصم</button>
+      <button type="button" data-m="of">كام % من رقم</button>
+      <button type="button" data-m="up">زوّد السعر بنسبة</button>
+      <button type="button" data-m="chg">نسبة التغيير</button>
+    </div>
+
+    <div data-f="after">
+      <label for="a_price">السعر قبل الخصم</label>
+      <input id="a_price" inputmode="decimal" value="250">
+      <label for="a_pct">نسبة الخصم %</label>
+      <input id="a_pct" inputmode="decimal" value="20">
+      <div class="actions" id="chips">
+        <button type="button">5</button><button type="button">10</button><button type="button">15</button><button type="button">20</button><button type="button">25</button><button type="button">30</button><button type="button">50</button>
+      </div>
+    </div>
+
+    <div data-f="rate" hidden>
+      <label for="r_old">السعر الأصلي</label>
+      <input id="r_old" inputmode="decimal" value="300">
+      <label for="r_new">السعر بعد الخصم</label>
+      <input id="r_new" inputmode="decimal" value="240">
+    </div>
+
+    <div data-f="of" hidden>
+      <label for="o_pct">النسبة %</label>
+      <input id="o_pct" inputmode="decimal" value="12">
+      <label for="o_num">من الرقم</label>
+      <input id="o_num" inputmode="decimal" value="850">
+    </div>
+
+    <div data-f="up" hidden>
+      <label for="u_price">السعر الحالي</label>
+      <input id="u_price" inputmode="decimal" value="60">
+      <label for="u_pct">الزيادة %</label>
+      <input id="u_pct" inputmode="decimal" value="15">
+      <div class="check"><input type="checkbox" id="u_round" checked><label for="u_round">قرّب السعر الجديد لأقرب 5 جنيه</label></div>
+    </div>
+
+    <div data-f="chg" hidden>
+      <label for="c_from">الرقم القديم (مثلاً مبيعات الشهر اللي فات)</label>
+      <input id="c_from" inputmode="decimal" value="42000">
+      <label for="c_to">الرقم الجديد</label>
+      <input id="c_to" inputmode="decimal" value="48300">
+    </div>
+  </div>
+
+  <div class="card out" aria-live="polite">
+    <h3 id="o_title">السعر بعد الخصم</h3>
+    <div class="big" id="o_big">—</div>
+    <div class="lines" id="o_lines"></div>
+    <div class="note" id="o_note"></div>
+    <div class="actions noprint"><button type="button" id="cp">انسخ النتيجة</button></div>
+  </div>
+</section>
+
+<section class="info">
+  <h2>بتتحسب إزاي؟</h2>
+  <div class="grid">
+    <div class="card"><h3>السعر بعد الخصم</h3><p>السعر × (100 − الخصم) ÷ 100. يعني 250 جنيه بخصم 20% = 250 × 80 ÷ 100 = 200 جنيه.</p></div>
+    <div class="card"><h3>نسبة الخصم</h3><p>(القديم − الجديد) ÷ القديم × 100. يعني من 300 لـ 240 = 60 ÷ 300 × 100 = 20%.</p></div>
+    <div class="card"><h3>زيادة الأسعار</h3><p>السعر × (100 + الزيادة) ÷ 100. يعني 60 جنيه زيادة 15% = 69، ولو قرّبتها تبقى 70.</p></div>
+  </div>
+  <div class="faq" style="margin-top:16px">
+    <details><summary>لو عملت خصم 20% ورجّعت السعر بزيادة 20%، هرجع لنفس السعر؟</summary><p>لأ. 100 بخصم 20% تبقى 80، و80 زيادة 20% تبقى 96 بس. عشان ترجع لـ 100 محتاج تزوّد 25%.</p></details>
+    <details><summary>الخصم بيتحسب قبل الضريبة ولا بعدها؟</summary><p>غالباً الخصم بيتحسب على سعر الصنف الأول، وبعدين الضريبة على اللي فاضل. احسب الضريبة من <a href="vat.html">حاسبة القيمة المضافة</a>.</p></details>
+  </div>
+</section>
+
+</main>
+
+<section class="cta"><div class="wrap">
+  <div><h2>عايز العروض تتحسب لوحدها على الكاشير؟</h2><p>في SENERO بتعمل العرض مرة واحدة (خصم، ساعة سعادة، اشتري واحد وخد التاني)، والخصم بيتحسب لوحده ويظهر على البون.</p></div>
+  <a class="btn" href="https://senero-pos.github.io/">جرّب SENERO</a>
+</div></section>
+
+<section class="more"><div class="wrap">
+  <h2>أدوات تانية مجانية</h2>
+  <div class="grid"><a class="tile" style="--c:#2563eb" href="qr.html"><strong>صانع QR</strong><small>QR للينك والواي فاي والواتساب والمنيو</small></a><a class="tile" style="--c:#fbbf24" href="vat.html"><strong>القيمة المضافة <bdi>14%</bdi></strong><small>ضيف الضريبة على السعر أو طلّعها منه</small></a><a class="tile" style="--c:#ef4444" href="barcode.html"><strong>باركود وستيكر سعر</strong><small>باركود للمنتجات وستيكرات أسعار للطباعة</small></a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>أدوات SENERO المجانية. كل الحسابات بتتعمل على جهازك، ومفيش أي بيانات بتتبعت لحد.</span>
+  <a href="https://senero-pos.github.io/">SENERO لإدارة المطاعم والمحلات</a>
+</div></footer>
+<script src="assets/common.js"></script>
+<script src="assets/percent.js"></script>
+
+<script type="module" src="assets/hot.js"></script>
+</body>
+</html>
