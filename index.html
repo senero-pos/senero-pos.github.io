@@ -180,6 +180,17 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 .manual-btns { display: grid; gap: 12px; }
 .visits { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-weight: 700; font-size: .95rem; white-space: nowrap; }
 .visits[hidden] { display: none; }
+.vboard { display: flex; align-items: stretch; gap: 12px; padding: 8px 12px; background: #05080f; border: 1px solid #22304d; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 8px 26px rgba(0,0,0,.4); }
+.vcell { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.vlab { font: 700 .8rem var(--display); color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.vlab .live { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: vpulse 1.6s ease-in-out infinite; }
+@keyframes vpulse { 50% { opacity: .25; } }
+.vnum { display: flex; gap: 3px; direction: ltr; }
+.vnum .d { font: 900 2.3rem/1 "Orbitron", "Consolas", monospace; color: #fbbf24; min-width: 1.15em; text-align: center; padding: 7px 4px 6px; border: 1px solid #243150; border-radius: 7px; background: linear-gradient(#0f1729 0 50%, #0a1120 50% 100%); text-shadow: 0 0 6px rgba(251,191,36,.85), 0 0 18px rgba(251,191,36,.35); }
+.vnum.today .d { color: #4ade80; text-shadow: 0 0 6px rgba(74,222,128,.85), 0 0 18px rgba(74,222,128,.35); }
+.vsep { width: 1px; background: #22304d; }
+@media (max-width: 640px) { .vboard { order: 9; width: 100%; justify-content: center; } .vnum .d { font-size: 1.7rem; } }
+@media (prefers-reduced-motion: reduce) { .vlab .live { animation: none; } }
 .top .wrap { flex-wrap: wrap; }
 @media (max-width: 760px) { .manual-box { grid-template-columns: 1fr; } }
 /* ---- البرنامج الرئيسي + البرامج الفرعية ---- */
@@ -212,6 +223,7 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 @keyframes appFlow { to { stroke-dashoffset: -12; } }
 @keyframes appPulse { 0%, 100% { transform: scale(1); opacity: .12; } 50% { transform: scale(1.15); opacity: .22; } }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap">
 </head>
 <body>
 
@@ -228,7 +240,7 @@ button.copy:focus-visible { outline: 2px solid var(--gold); }
 <header class="top">
   <div class="wrap">
     <div class="logo">SENERO POS</div>
-    <div class="visits" id="visits" hidden></div>
+    <div class="vboard" id="visits" role="status" aria-label="عداد زوار الموقع"><div class="vcell"><span class="vlab">زوار الموقع</span><span class="vnum" id="v-total"></span></div><span class="vsep"></span><div class="vcell"><span class="vlab"><i class="live"></i>النهارده</span><span class="vnum today" id="v-today"></span></div></div>
     <a class="wa-mini" href="tools/">أدوات مجانية</a>
     <a class="wa-mini" href="https://wa.me/201205988194" target="_blank" rel="noopener">واتساب: <b>01205988194</b></a>
   </div>
@@ -522,6 +534,31 @@ document.getElementById('copyPhone').addEventListener('click', function () {
 </script>
 
 <script>
+// لوحة العداد الديجيتال: بترسم كل رقم في خانة لوحده، وبتعدّ لفوق لما الرقم يتغير
+window.seneroBoard = function (total, today, animate) {
+  var draw = function (id, v, min) {
+    var box = document.getElementById(id); if (!box) return;
+    var s = v == null ? '' : String(Math.max(0, Math.round(v)));
+    while (s.length < min) s = (v == null ? '-' : '0') + s;
+    box.innerHTML = s.split('').map(function (c) { return '<span class="d">' + c + '</span>'; }).join('');
+  };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var from = window.seneroBoard.shown || { total: 0, today: 0 };
+  if (!animate || reduce || total == null) { draw('v-total', total, 4); draw('v-today', today, 2); window.seneroBoard.shown = { total: total, today: today }; return; }
+  var t0 = performance.now(), dur = 1200;
+  (function step(t) {
+    var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    draw('v-total', from.total + (total - from.total) * e, 4);
+    draw('v-today', from.today + (today - from.today) * e, 2);
+    if (k < 1) requestAnimationFrame(step); else window.seneroBoard.shown = { total: total, today: today };
+  })(t0);
+};
+(function () {
+  var last = null; try { last = JSON.parse(localStorage.getItem('senero_visits_last') || 'null'); } catch (e) {}
+  var day = new Date().toISOString().slice(0, 10);
+  if (last) window.seneroBoard(last.total, last.day === day ? last.today : 0, false);
+  else window.seneroBoard(null, null, false);
+})();
 // عداد الزوار: كل متصفح بيتحسب مرة في اليوم (Supabase: site_hit)
 (function () {
   var page = 'home', day = new Date().toISOString().slice(0, 10), k = 'senero_seen_' + page;
@@ -532,11 +569,8 @@ document.getElementById('copyPhone').addEventListener('click', function () {
     body: JSON.stringify({ p_page: page, p_count: first })
   }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     try { localStorage.setItem(k, day); } catch (e) {}
-    var el = document.getElementById('visits');
-    if (!el) return;
-    var n = function (v) { return Number(v || 0).toLocaleString('ar-EG'); };
-    el.textContent = '👀 زوار الموقع: ' + n(d.total) + ' · النهارده: ' + n(d.today);
-    el.hidden = false;
+    try { localStorage.setItem('senero_visits_last', JSON.stringify({ total: d.total, today: d.today, day: day })); } catch (e) {}
+    if (window.seneroBoard) window.seneroBoard(d.total, d.today, true);
   }).catch(function () {});
 })();
 </script>
