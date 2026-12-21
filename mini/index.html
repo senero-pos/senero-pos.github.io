@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENERO Mini | كاشير مجاني لمحلك من المتصفح</title>
+<meta name="description" content="SENERO Mini: برنامج كاشير مجاني بيشتغل من المتصفح. ضيف أصنافك، بيع بالأزرار أو بالباركود، واطبع الإيصال على طابعة الكاشير. ادخل بحساب جوجل من غير تسطيب.">
+<link rel="canonical" href="https://senero-pos.github.io/mini/">
+<meta property="og:title" content="SENERO Mini | كاشير مجاني لمحلك">
+<meta property="og:description" content="كاشير مجاني من المتصفح: بيع بالأزرار أو بالباركود واطبع الإيصال. من غير تسطيب ولا اشتراك.">
+<meta property="og:url" content="https://senero-pos.github.io/mini/">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#111a2e">
+<link rel="stylesheet" href="mini.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">SENERO <b>Mini</b></a><span class="free">مجاني</span>
+  <nav class="tabs hide" id="tabs" role="tablist">
+    <button role="tab" data-tab="sales" aria-selected="true">🧾 البيع</button>
+    <button role="tab" data-tab="items" aria-selected="false">🍔 أصنافي</button>
+    <button role="tab" data-tab="shop" aria-selected="false">⚙️ بيانات المحل</button>
+  </nav>
+  <span class="who hide" id="who"></span>
+  <button class="out hide" id="logout">خروج</button>
+  <a class="up" href="https://senero-pos.github.io/" target="_blank" rel="noopener">⭐ عايز ترابيزات ودليفري وتقارير؟ جرّب SENERO <small>14 وردية ببلاش</small></a>
+</header>
+
+<!-- دخول -->
+<main class="login hide" id="v-login">
+  <div class="side">
+    <div class="card" id="c-google">
+      <div class="ch">١ · ادخل بحسابك <small>من غير باسورد جديد</small></div>
+      <div class="bd">
+        <button class="gbtn" id="google"><i>G</i> ادخل بحساب جوجل (جيميل)</button>
+        <p class="note" style="margin-top:10px;text-align:center">دوسة واحدة، وتقدر تفتح محلك من أي جهاز</p>
+        <div class="err hide" id="login-err"></div>
+      </div>
+    </div>
+    <form class="card hide" id="c-setup">
+      <div class="ch">٢ · أول مرة بس <small>بيانات محلك</small></div>
+      <div class="bd">
+        <div class="ok" id="setup-email"></div>
+        <label for="s-phone">رقم موبايلك</label>
+        <input class="in ltr" id="s-phone" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" placeholder="01xxxxxxxxx">
+        <label for="s-name">اسم المحل (هيتطبع على الإيصال)</label>
+        <input class="in" id="s-name" required maxlength="60" placeholder="مثلاً: كافيه السعادة">
+        <button class="go" type="submit">يلا نبيع ←</button>
+        <div class="err hide" id="setup-err"></div>
+        <div class="info">☁️ أصنافك وفواتيرك محفوظة أونلاين على حسابك. الفواتير بتفضل متشافة <b>آخر 30 يوم</b>.</div>
+      </div>
+    </form>
+  </div>
+  <div class="hero">
+    <h1>كاشير <b>مجاني</b><br>لمحلك الصغير</h1>
+    <ul><li>شاشة بيع بالأزرار أو بالباركود</li><li>بتطبع الإيصال على طابعة الكاشير</li><li>لحد 30 صنف، من غير أي اشتراك</li><li>بيشتغل من المتصفح، من غير تسطيب</li></ul>
+    <p>لما محلك يكبر، SENERO الكامل فيه ترابيزات ودليفري ومخزن وتقارير.</p>
+  </div>
+</main>
+
+<!-- البيع -->
+<main class="sales hide" id="v-sales">
+  <section class="left">
+    <div class="bc"><span class="ic" aria-hidden="true">▮▯▮▮▯▮</span>
+      <input id="scan" autocomplete="off" placeholder="امسح الباركود أو اكتب اسم الصنف" aria-label="باركود أو اسم الصنف"></div>
+    <div class="msg" id="msg">جاهز للبيع</div>
+    <div class="groups" id="groups"></div>
+    <div class="grid" id="grid"></div>
+    <div class="foot"><span>☁️ محفوظ على حسابك · الفواتير آخر 30 يوم</span><span id="count"></span></div>
+  </section>
+  <section class="inv">
+    <div class="ih"><span style="color:#fff;font-size:18px;font-weight:800" id="inv-title">فاتورة جديدة</span><span id="clock"></span></div>
+    <div class="rows" id="rows"></div>
+    <div class="tot"><span class="note" style="font-size:15px" id="pieces">الإجمالي</span><span class="v" id="total">0.00</span></div>
+    <div class="cash">
+      <div><label for="paid" style="margin:0;font-weight:600;color:var(--muted)">المدفوع</label><input id="paid" inputmode="decimal" autocomplete="off" placeholder="مظبوط"></div>
+      <div>الباقي للزبون<b id="change">0.00</b></div>
+    </div>
+    <div class="quick" id="quick"><button data-v="0">مظبوط</button><button data-v="100">100</button><button data-v="200">200</button><button data-v="500">500</button></div>
+  </section>
+  <div class="bar">
+    <button class="hist" id="b-hist">📄 الفواتير</button>
+    <button class="clr" id="b-clear">ⓧ إلغاء <kbd>Esc</kbd></button>
+    <button class="pay" id="b-pay">🖨️ ادفع واطبع <kbd>F9</kbd></button>
+  </div>
+</main>
+
+<!-- أصنافي -->
+<main class="page hide" id="v-items">
+  <form class="card" id="f-item">
+    <div class="ch"><span id="f-title">＋ صنف جديد</span></div>
+    <div class="bd">
+      <label for="i-name">اسم الصنف</label><input class="in" id="i-name" required maxlength="40">
+      <label for="i-code">الباركود <span class="note">(اختياري: امسحه بالقارئ أو سيبه فاضي)</span></label>
+      <input class="in ltr" id="i-code" maxlength="32" autocomplete="off">
+      <label for="i-price">السعر (جنيه)</label><input class="in ltr" id="i-price" required inputmode="decimal" autocomplete="off">
+      <label for="i-group">المجموعة</label>
+      <input class="in" id="i-group" list="glist" maxlength="30" placeholder="مثلاً: مشروبات سخنة"><datalist id="glist"></datalist>
+      <label>لون الزرار</label><div class="cols" id="cols"></div>
+      <div class="prev">شكله في البيع: <div class="t" id="prev"><span class="nm"></span><span class="p"></span></div></div>
+      <button class="go" type="submit" id="i-save">✓ حفظ الصنف</button>
+      <button class="go2 hide" type="button" id="i-cancel" style="width:100%">رجوع من غير حفظ</button>
+      <div class="err hide" id="item-err"></div>
+    </div>
+  </form>
+  <div class="card">
+    <div class="ch">أصنافي <small><span id="i-count"></span> &nbsp;<span class="meter"><i id="i-meter"></i></span></small></div>
+    <div class="list"><table><thead><tr><th>الصنف</th><th>المجموعة</th><th>الباركود</th><th>السعر</th><th></th></tr></thead><tbody id="i-rows"></tbody></table></div>
+    <div class="upbox">💡 عندك أكتر من 30 صنف؟ SENERO الكامل بيشيل أصناف من غير حد، وبيستورد المنيو كله من Excel في دقيقة. <a href="https://senero-pos.github.io/" target="_blank" rel="noopener">اعرف أكتر</a></div>
+  </div>
+</main>
+
+<!-- بيانات المحل -->
+<main class="page hide" id="v-shop">
+  <form class="card" id="f-shop">
+    <div class="ch">بيانات المحل <small>بتتطبع على الإيصال</small></div>
+    <div class="bd">
+      <label for="p-name">اسم المحل</label><input class="in" id="p-name" required maxlength="60">
+      <label for="p-addr">العنوان</label><input class="in" id="p-addr" maxlength="120">
+      <label for="p-tel">تليفون المحل</label><input class="in ltr" id="p-tel" maxlength="30" inputmode="tel">
+      <label for="p-foot">كلمة في آخر الإيصال</label><input class="in" id="p-foot" maxlength="80" placeholder="شكراً لزيارتكم ❤">
+      <label for="p-paper">مقاس ورق الطابعة</label>
+      <select class="in" id="p-paper"><option value="80">80 مم (الكبير)</option><option value="58">58 مم (الصغير)</option></select>
+      <label for="p-phone">رقم موبايلك (للتواصل معاك)</label><input class="in ltr" id="p-phone" required minlength="8" maxlength="20" inputmode="tel">
+      <button class="go" type="submit">✓ حفظ</button>
+      <button class="go2" type="button" id="p-test" style="width:100%">🖨️ اطبع إيصال تجربة</button>
+      <div class="err hide" id="shop-err"></div>
+    </div>
+  </form>
+  <div class="card">
+    <div class="ch">نصايح الطباعة</div>
+    <div class="bd" style="font-size:16px">
+      <p>• وصّل طابعة الكاشير بالجهاز وخليها <b>الطابعة الافتراضية</b> في الويندوز.</p>
+      <p>• أول مرة تدوس «ادفع واطبع» هتظهر شاشة الطباعة: اختار الطابعة، وخلي الهوامش «بلا» (None).</p>
+      <p>• عايزها تطبع على طول من غير الشاشة دي؟ اعمل اختصار لكروم وزوّد في آخره <bdi dir="ltr" style="background:#eef1f4;padding:0 6px">--kiosk-printing</bdi></p>
+      <p>• قارئ الباركود بيشتغل لوحده، هو بيكتب الرقم ويدوس Enter.</p>
+      <div class="info">الفواتير بتتمسح لوحدها بعد 30 يوم. عايز تحتفظ بيها وتطلع تقارير وتقفل ورديات؟ <a href="https://senero-pos.github.io/" target="_blank" rel="noopener">جرّب SENERO الكامل</a></div>
+    </div>
+  </div>
+</main>
+
+<dialog id="d-hist"><div class="ch">فواتير آخر 30 يوم <button class="out" id="d-close" style="color:#fff">إغلاق ✕</button></div>
+  <div class="bd"><table class="inv-list"><thead><tr><th>رقم</th><th>الوقت</th><th>المبلغ</th><th></th></tr></thead><tbody id="h-rows"></tbody></table></div></dialog>
+
+<div id="receipt"></div>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script src="supabase.js"></script>
+<script src="mini.js"></script>
+</body>
+</html>
