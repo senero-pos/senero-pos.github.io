@@ -212,6 +212,7 @@
     renderCart();
   }
   function addToCart(it, q) {
+    var pn = padNum(); if (pn !== null && q === 1) { q = pn; S.pad = ''; renderPad(); }
     var i = -1;
     S.cart.forEach(function (c, k) { if (c.id === it.id) i = k; });
     if (i < 0) { S.cart.push({ id: it.id, name: it.name, price: cents(it.price), qty: q }); i = S.cart.length - 1; }
@@ -224,7 +225,8 @@
   function msg(t, kind) { var m = $('msg'); m.textContent = t; m.className = 'msg' + (kind ? ' ' + kind : ''); }
   function totals() {
     var t = 0, n = 0;
-    S.cart.forEach(function (c) { t += c.price * c.qty; n += c.qty; });
+    S.cart.forEach(function (c) { t += Math.round(c.price * c.qty); n += c.qty; });
+    n = Math.round(n * 1000) / 1000;
     return { total: t, pieces: n };
   }
   function renderCart() {
@@ -235,17 +237,17 @@
         el('span', { cls: 'nm', text: c.name }),
         el('span', { cls: 'pr', text: money(c.price) }),
         el('span', { cls: 'qty' }, [
-          el('button', { text: '+', 'aria-label': 'زوّد', onclick: function (e) { e.stopPropagation(); c.qty++; S.sel = k; renderSales(); focusScan(); } }),
+          el('button', { text: '+', 'aria-label': 'زوّد', onclick: function (e) { e.stopPropagation(); c.qty = Math.round((c.qty + 1) * 1000) / 1000; S.sel = k; renderSales(); focusScan(); } }),
           el('span', { text: String(c.qty) }),
-          el('button', { text: '−', 'aria-label': 'قلّل', onclick: function (e) { e.stopPropagation(); if (c.qty > 1) c.qty--; else removeAt(k); S.sel = Math.min(k, S.cart.length - 1); renderSales(); focusScan(); } })
+          el('button', { text: '−', 'aria-label': 'قلّل', onclick: function (e) { e.stopPropagation(); if (c.qty > 1) c.qty = Math.round((c.qty - 1) * 1000) / 1000; else removeAt(k); S.sel = Math.min(k, S.cart.length - 1); renderSales(); focusScan(); } })
         ]),
-        el('span', { cls: 's', text: money(c.price * c.qty) }),
+        el('span', { cls: 's', text: money(Math.round(c.price * c.qty)) }),
         el('button', { cls: 'x', text: 'ⓧ', 'aria-label': 'شيل الصنف', onclick: function (e) { e.stopPropagation(); removeAt(k); renderSales(); focusScan(); } })
       ]));
     });
     var t = totals();
     $('total').textContent = money(t.total);
-    $('pieces').textContent = 'الإجمالي' + (t.pieces ? ' · ' + (t.pieces === 1 ? 'قطعة واحدة' : t.pieces === 2 ? 'قطعتين' : t.pieces + (t.pieces > 10 ? ' قطعة' : ' قطع')) : '');
+    $('pieces').textContent = 'الإجمالي' + (t.pieces ? ' · ' + (t.pieces === 1 ? 'قطعة واحدة' : t.pieces === 2 ? 'قطعتين' : t.pieces % 1 ? t.pieces + ' كمية' : t.pieces + (t.pieces > 10 ? ' قطعة' : ' قطع')) : '');
     $('inv-title').textContent = 'فاتورة رقم ' + ((S.shop && S.shop.last_no || 0) + 1);
     updChange();
   }
@@ -264,10 +266,30 @@
   }
   $('paid').addEventListener('input', updChange);
   $('paid').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pay(); } });
-  $('quick').addEventListener('click', function (e) {
+  /* لوحة الأرقام: الرقم للصنف الجاي، أو المدفوع */
+  S.pad = '';
+  function padNum() {
+    if (!S.pad) return null;
+    var m = S.pad.match(/^(\d*\.?\d*)([½¼¾])?$/);
+    if (!m) return null;
+    var n = m[1] && m[1] !== '.' ? Number(m[1]) : 0;
+    if (m[2]) n += { '½': 0.5, '¼': 0.25, '¾': 0.75 }[m[2]];
+    return n > 0 ? Math.round(n * 1000) / 1000 : null;
+  }
+  function renderPad() { $('pad-v').textContent = S.pad; }
+  $('keys').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var v = Number(b.dataset.v);
-    $('paid').value = v ? String(v) : ''; updChange(); focusScan();
+    var k = b.dataset.k, s = S.pad.replace(/[½¼¾]$/, '');
+    if (k === 'del') S.pad = S.pad.slice(0, -1);
+    else if ('½¼¾'.indexOf(k) >= 0) S.pad = (s.indexOf('.') >= 0 ? s.split('.')[0] : s) + k;
+    else if (k === '.') { if (S.pad.indexOf('.') < 0 && !/[½¼¾]/.test(S.pad)) S.pad = (S.pad || '0') + '.'; }
+    else if (!/[½¼¾]$/.test(S.pad) && S.pad.length < 8) S.pad += k;
+    renderPad(); focusScan();
+  });
+  $('k-paid').addEventListener('click', function () {
+    var n = padNum();
+    if (n === null) { msg('اكتب المبلغ اللي الزبون دفعه بالأرقام وبعدين دوس «المدفوع»', 'bad'); return focusScan(); }
+    $('paid').value = String(n); S.pad = ''; renderPad(); updChange(); focusScan();
   });
 
   function focusScan() {
@@ -304,7 +326,7 @@
     if (e.key === 'F9') { e.preventDefault(); pay(); }
     else if (e.key === 'Escape') { e.preventDefault(); clearCart(); }
   });
-  function clearCart() { S.cart = []; S.sel = -1; $('paid').value = ''; $('scan').value = ''; msg('جاهز للبيع'); renderSales(); focusScan(); }
+  function clearCart() { S.cart = []; S.sel = -1; S.pad = ''; renderPad(); $('paid').value = ''; $('scan').value = ''; msg('جاهز للبيع'); renderSales(); focusScan(); }
   $('b-clear').addEventListener('click', clearCart);
 
   function pay() {
@@ -338,7 +360,7 @@
     r.appendChild(el('div', { cls: 'dash' }));
     var tb = el('tbody');
     inv.lines.forEach(function (l) {
-      tb.appendChild(el('tr', null, [el('td', { text: l.n }), el('td', { text: String(l.q) }), el('td', { text: money(cents(l.p) * l.q) })]));
+      tb.appendChild(el('tr', null, [el('td', { text: l.n }), el('td', { text: String(l.q) }), el('td', { text: money(Math.round(cents(l.p) * l.q)) })]));
     });
     r.appendChild(el('table', null, [el('thead', null, [el('tr', null, [el('th', { text: 'الصنف' }), el('th', { text: 'كمية' }), el('th', { text: 'المبلغ' })])]), tb]));
     r.appendChild(el('div', { cls: 'dash' }));

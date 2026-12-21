@@ -76,7 +76,15 @@
       <div><label for="paid" style="margin:0;font-weight:600;color:var(--muted)">المدفوع</label><input id="paid" inputmode="decimal" autocomplete="off" placeholder="مظبوط"></div>
       <div>الباقي للزبون<b id="change">0.00</b></div>
     </div>
-    <div class="quick" id="quick"><button data-v="0">مظبوط</button><button data-v="100">100</button><button data-v="200">200</button><button data-v="500">500</button></div>
+    <div class="pad">
+      <div class="pad-top"><span class="pad-lbl">الرقم للصنف الجاي</span><output id="pad-v" class="pad-v"></output></div>
+      <div class="keys" id="keys">
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="½" class="fr">½</button><button data-k="del" aria-label="امسح رقم">⌫</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="¼" class="fr">¼</button><button data-k=".">.</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="¾" class="fr">¾</button><button data-k="0">0</button>
+      </div>
+      <button class="paidk" id="k-paid">المدفوع<small>من الأرقام</small></button>
+    </div>
   </section>
   <div class="bar">
     <button class="hist" id="b-hist">📄 الفواتير</button>

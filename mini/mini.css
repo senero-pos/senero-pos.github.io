@@ -85,15 +85,23 @@ label{display:block;font-weight:700;margin:10px 0 4px;color:#333}
 .r .s{font-weight:900}
 .x{background:none;color:#dc2626;font-size:22px}.r.sel .x{color:#fff}
 .tot{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:4px 18px}
-.tot .v{font-size:42px;font-weight:900;direction:ltr}
+.tot .v{font-size:38px;font-weight:900;direction:ltr}
 .cash{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cash>div{background:#fff;padding:4px 12px;font-size:14px;color:var(--muted)}
 .cash input{display:block;width:100%;color:#111;background:transparent;border:0;border-bottom:2px solid #c9ced5;font:800 24px Cairo;direction:ltr;text-align:right;outline:0;padding:0}
 .cash input:focus{border-color:var(--blue)}
 .cash b{display:block;color:var(--green);font-size:24px;direction:ltr;text-align:right}
 .cash b.neg{color:#dc2626}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.quick button{background:#fff;padding:7px;font-weight:800;font-size:18px}
+.pad{display:grid;grid-template-columns:1fr 96px;grid-template-rows:auto 1fr;gap:6px}
+.pad-top{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.pad-lbl{background:var(--slate);color:#fff;font-weight:700;padding:6px 14px;font-size:15px;white-space:nowrap}
+.pad-v{flex:1;background:#fff;min-height:38px;padding:2px 12px;font:900 24px Cairo;direction:ltr;text-align:right}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.keys button{background:#fff;height:50px;font:800 24px Cairo;color:#111}
+.keys button:active,.paidk:active{filter:brightness(.88)}
+.keys .fr{color:#c2410c}
+.paidk{background:var(--green);color:#fff;font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.paidk small{font-weight:600;font-size:12px;opacity:.85}
 .bar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 2.3fr;gap:6px;background:#2b3542;padding:6px;margin:0 -8px -8px}
 .bar button{color:#fff;font-weight:800;font-size:21px;padding:12px}
 .bar .pay{background:var(--green)}.bar .pay:disabled{opacity:.55}
