@@ -7,6 +7,8 @@
   var SB_URL = 'https://uicgicmyjnbfmpojqvhq.supabase.co';
   var SB_KEY = 'sb_publishable_AElQjuUpeEsiDQv0zqRYdw_RNce7Ii6';
   var MAX_ITEMS = 30;
+  var WA = '201205988194';
+  function maxItems() { return S && S.shop && S.shop.max_items != null ? S.shop.max_items : MAX_ITEMS; }
   var COLORS = ['#3b9ad9', '#20b2aa', '#a8cf3a', '#f59e0b', '#e879a0', '#a78bfa', '#f87171', '#94a3b8'];
   var DEMO = /[?&]demo=1/.test(location.search) || location.protocol === 'file:';
 
@@ -40,7 +42,11 @@
   }
   function errText(e) {
     var m = (e && (e.message || e.error_description)) || String(e);
-    if (/MINI_LIMIT_30/.test(m)) return 'وصلت لـ 30 صنف، وده الحد في النسخة المجانية. SENERO الكامل من غير حد.';
+    var lm = m.match(/MINI_LIMIT_(\d+)/);
+    if (lm) return 'وصلت لـ ' + lm[1] + ' صنف، وده الحد في النسخة المجانية. SENERO الكامل من غير حد.';
+    var dm = m.match(/MINI_DAILY_(\d+)/);
+    if (dm) return 'وصلت لحد ' + dm[1] + ' فاتورة النهارده في النسخة المجانية. كلّم SENERO على واتساب 01205988194 لو محتاج أكتر.';
+    if (/MINI_BLOCKED/.test(m)) { if (S && S.shop) { S.shop.blocked = true; setTimeout(showBlocked, 0); } return 'الحساب ده موقوف. كلّم SENERO على واتساب 01205988194.'; }
     if (/Failed to fetch|NetworkError|network/i.test(m)) return 'مفيش إنترنت دلوقتي. اتأكد من النت وجرّب تاني، والفاتورة لسه موجودة.';
     if (/JWT|session|auth/i.test(m)) return 'الدخول خلص، اخرج وادخل تاني بحساب جوجل.';
     return 'حصلت مشكلة: ' + m;
@@ -59,10 +65,11 @@
       signIn: function () { st.user = true; save(); return Promise.resolve(); },
       signOut: function () { localStorage.removeItem(KEY); return Promise.resolve(); },
       getShop: function () { return Promise.resolve(st.shop || null); },
-      saveShop: function (s) { st.shop = Object.assign({ last_no: 0 }, st.shop, s); save(); return Promise.resolve(st.shop); },
+      saveShop: function (s) { st.shop = Object.assign({ last_no: 0, blocked: false, max_items: 30, max_daily: 300 }, st.shop, s); save(); return Promise.resolve(st.shop); },
+      touch: function () { return Promise.resolve(); },
       items: function () { return Promise.resolve(st.items.slice()); },
       addItem: function (it) {
-        if (st.items.length >= MAX_ITEMS) return Promise.reject(new Error('MINI_LIMIT_30'));
+        if (st.items.length >= MAX_ITEMS) return Promise.reject(new Error('MINI_LIMIT_' + MAX_ITEMS));
         it.id = st.seq++; st.items.push(it); save(); return Promise.resolve(it);
       },
       updateItem: function (id, it) { st.items = st.items.map(function (x) { return x.id === id ? Object.assign({}, x, it) : x; }); save(); return Promise.resolve(); },
@@ -95,6 +102,7 @@
       },
       signOut: function () { return sb.auth.signOut(); },
       getShop: function () { return sb.from('mini_shops').select('*').eq('user_id', uid).maybeSingle().then(chk); },
+      touch: function () { return sb.from('mini_shops').update({ last_seen: new Date().toISOString() }).eq('user_id', uid).then(function () {}, function () {}); },
       saveShop: function (s) {
         s = Object.assign({}, s, { user_id: uid, last_seen: new Date().toISOString() });
         return sb.from('mini_shops').upsert(s).select('*').single().then(chk);
@@ -122,6 +130,8 @@
       return api.getShop().then(function (shop) {
         if (!shop) return showSetup();
         S.shop = shop;
+        if (shop.blocked) return showBlocked();
+        api.touch();
         return api.items().then(function (items) { S.items = items || []; startApp(); });
       });
     }).catch(function (e) { showLogin(); loginErr(errText(e)); });
@@ -129,12 +139,16 @@
   function loginErr(t) { var n = $('login-err'); n.textContent = t; show(n, !!t); }
   function showLogin() {
     ['v-sales', 'v-items', 'v-shop', 'tabs', 'who', 'logout'].forEach(function (i) { show($(i), false); });
-    show($('v-login'), true); show($('c-google'), true); show($('c-setup'), false);
+    show($('v-login'), true); show($('c-google'), true); show($('c-setup'), false); show($('c-blocked'), false);
   }
   function showSetup() {
     showLogin(); show($('c-google'), false); show($('c-setup'), true);
     $('setup-email').textContent = '✓ دخلت باسم: ' + (S.user.email || '');
     $('s-phone').focus();
+  }
+  function showBlocked() {
+    showLogin(); show($('c-google'), false); show($('c-setup'), false); show($('c-blocked'), true); show($('logout'), true);
+    $('blocked-shop').textContent = (S.shop && S.shop.shop_name) || '';
   }
   $('google').addEventListener('click', function () {
     loginErr('');
@@ -163,6 +177,7 @@
   }
   function tab(name) {
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name); });
+    document.body.classList.toggle('on-sales', name === 'sales'); if (name !== 'sales') document.body.classList.remove('cart-open');
     show($('v-sales'), name === 'sales'); show($('v-items'), name === 'items'); show($('v-shop'), name === 'shop');
     if (name === 'sales') { renderSales(); focusScan(); }
     if (name === 'items') { renderItems(); }
@@ -207,8 +222,8 @@
     });
     if (!S.items.length) grid.appendChild(el('div', { cls: 'empty', text: 'لسه مفيش أصناف. دوس «＋ صنف جديد» وضيف أول صنف.' }));
     else if (!list.length) grid.appendChild(el('div', { cls: 'empty', text: 'مفيش صنف بالاسم ده' }));
-    if (S.items.length < MAX_ITEMS) grid.appendChild(el('button', { cls: 't add', text: '＋ صنف جديد', onclick: function () { tab('items'); $('i-name').focus(); } }));
-    $('count').textContent = S.items.length + ' من ' + MAX_ITEMS + ' صنف';
+    if (S.items.length < maxItems()) grid.appendChild(el('button', { cls: 't add', text: '＋ صنف جديد', onclick: function () { tab('items'); $('i-name').focus(); } }));
+    $('count').textContent = S.items.length + ' من ' + maxItems() + ' صنف';
     renderCart();
   }
   function addToCart(it, q) {
@@ -247,6 +262,8 @@
     });
     var t = totals();
     $('total').textContent = money(t.total);
+    $('mc-t').textContent = money(t.total);
+    $('mc-l').textContent = document.body.classList.contains('cart-open') ? '▼ الأصناف' : '🧾 الفاتورة' + (t.pieces ? ' (' + t.pieces + ')' : '');
     $('pieces').textContent = 'الإجمالي' + (t.pieces ? ' · ' + (t.pieces === 1 ? 'قطعة واحدة' : t.pieces === 2 ? 'قطعتين' : t.pieces % 1 ? t.pieces + ' كمية' : t.pieces + (t.pieces > 10 ? ' قطعة' : ' قطع')) : '');
     $('inv-title').textContent = 'فاتورة رقم ' + ((S.shop && S.shop.last_no || 0) + 1);
     updChange();
@@ -297,6 +314,7 @@
     var a = document.activeElement;
     if (a && a.id === 'paid') return;
     if ($('d-hist').open) return;
+    if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
     $('scan').focus();
   }
   $('scan').addEventListener('input', function () { renderSales(); });
@@ -328,6 +346,12 @@
   });
   function clearCart() { S.cart = []; S.sel = -1; S.pad = ''; renderPad(); $('paid').value = ''; $('scan').value = ''; msg('جاهز للبيع'); renderSales(); focusScan(); }
   $('b-clear').addEventListener('click', clearCart);
+  function cartOpen(on) {
+    document.body.classList.toggle('cart-open', on);
+    $('b-cart').setAttribute('aria-expanded', on); renderCart();
+    if (on) $('v-sales').querySelector('.inv').scrollTop = 0;
+  }
+  $('b-cart').addEventListener('click', function () { cartOpen(!document.body.classList.contains('cart-open')); });
 
   function pay() {
     var t = totals().total, p = paidCents();
@@ -340,7 +364,7 @@
     api.addInvoice({ lines: lines, total: t / 100, paid: p / 100 }).then(function (inv) {
       S.shop.last_no = inv.no; S.last = inv;
       printReceipt(inv);
-      S.cart = []; S.sel = -1; S.pad = ''; renderPad(); $('paid').value = '';
+      S.cart = []; S.sel = -1; S.pad = ''; renderPad(); $('paid').value = ''; document.body.classList.remove('cart-open');
       msg('✓ اتحفظت فاتورة رقم ' + inv.no + (p > t ? ' · الباقي ' + money(p - t) : ''), 'good');
     }).catch(function (e) { msg('✕ ' + errText(e), 'bad'); })
       .then(function () { S.busy = false; renderSales(); focusScan(); });
@@ -418,8 +442,8 @@
   function renderItems() {
     var gl = $('glist'); gl.textContent = '';
     groups().forEach(function (g) { gl.appendChild(el('option', { value: g })); });
-    $('i-count').textContent = S.items.length + ' من ' + MAX_ITEMS + ' صنف';
-    $('i-meter').style.width = Math.round(S.items.length / MAX_ITEMS * 100) + '%';
+    $('i-count').textContent = S.items.length + ' من ' + maxItems() + ' صنف';
+    $('i-meter').style.width = Math.round(S.items.length / Math.max(1, maxItems()) * 100) + '%';
     var tb = $('i-rows'); tb.textContent = '';
     if (!S.items.length) tb.appendChild(el('tr', null, [el('td', { colspan: '5', text: 'لسه مفيش أصناف. اكتب أول صنف في الخانة اللي على اليمين.' })]));
     S.items.forEach(function (it) {
@@ -460,7 +484,7 @@
     if (code && !/^[0-9A-Za-z\-]{1,32}$/.test(code)) return itemErr('الباركود أرقام وحروف إنجليزي بس');
     var dupe = code && S.items.filter(function (i) { return i.barcode === code && i.id !== S.editId; })[0];
     if (dupe) return itemErr('الباركود ده متسجّل قبل كده على «' + dupe.name + '»');
-    if (!S.editId && S.items.length >= MAX_ITEMS) return itemErr('وصلت لـ 30 صنف، وده الحد في النسخة المجانية. SENERO الكامل من غير حد.');
+    if (!S.editId && S.items.length >= maxItems()) return itemErr('وصلت لـ ' + maxItems() + ' صنف، وده الحد في النسخة المجانية. SENERO الكامل من غير حد.');
     var data = { name: name, price: price, barcode: code || null, group_name: grp, color: S.color };
     var b = $('i-save'); b.disabled = true;
     var p = S.editId

@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://senero-pos.github.io/mini/">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#111a2e">
+<meta name="keywords" content="برنامج كاشير مجاني, كاشير اونلاين, برنامج نقاط بيع مجاني, برنامج كاشير للكافيهات, برنامج كاشير بالباركود, POS مجاني">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SENERO Mini", "alternateName": "كاشير مجاني من المتصفح", "url": "https://senero-pos.github.io/mini/", "inLanguage": "ar", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Android, أي متصفح", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "برنامج كاشير مجاني بيشتغل من المتصفح: ضيف لحد 30 صنف، بيع بالأزرار أو بقارئ الباركود، واطبع الإيصال على طابعة الكاشير 80 أو 58 مم. دخول بحساب جوجل من غير تسطيب.", "featureList": ["شاشة بيع بالأزرار", "بيع بقارئ الباركود", "لوحة أرقام للكمية", "طباعة إيصال 80 و58 مم", "حساب الباقي للزبون", "حفظ الفواتير آخر 30 يوم"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل SENERO Mini مجاني فعلاً؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، مجاني من غير اشتراك. بيشيل لحد 30 صنف، والفواتير بتتحفظ آخر 30 يوم."}}, {"@type": "Question", "name": "محتاج أسطّب برنامج؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، بيشتغل من متصفح كروم على الكمبيوتر أو الموبايل. بتدخل بحساب جوجل وتبدأ تبيع."}}, {"@type": "Question", "name": "بيطبع على طابعة الكاشير؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، على أي طابعة إيصالات 80 أو 58 مم متوصلة بالجهاز، أو على ورق A4."}}, {"@type": "Question", "name": "ينفع أبيع بالباركود؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، تسجّل باركود الصنف مرة، وبعدها قارئ الباركود بيضيفه في الفاتورة على طول."}}]}]}</script>
 <link rel="stylesheet" href="mini.css">
 </head>
 <body>
@@ -23,7 +25,7 @@
   </nav>
   <span class="who hide" id="who"></span>
   <button class="out hide" id="logout">خروج</button>
-  <a class="up" href="https://senero-pos.github.io/" target="_blank" rel="noopener">⭐ عايز ترابيزات ودليفري وتقارير؟ جرّب SENERO <small>14 وردية ببلاش</small></a>
+  <a class="up" href="https://senero-pos.github.io/" target="_blank" rel="noopener">⭐ <span class="long">عايز ترابيزات ودليفري وتقارير؟ </span>جرّب SENERO <small>14 وردية ببلاش</small></a>
 </header>
 
 <!-- دخول -->
@@ -35,6 +37,14 @@
         <button class="gbtn" id="google"><i>G</i> ادخل بحساب جوجل (جيميل)</button>
         <p class="note" style="margin-top:10px;text-align:center">دوسة واحدة، وتقدر تفتح محلك من أي جهاز</p>
         <div class="err hide" id="login-err"></div>
+      </div>
+    </div>
+    <div class="card hide" id="c-blocked">
+      <div class="ch">⛔ الحساب موقوف <small id="blocked-shop"></small></div>
+      <div class="bd">
+        <p style="font-size:18px;font-weight:700">الحساب ده اتوقف من SENERO، ومش هتقدر تبيع منه دلوقتي.</p>
+        <p class="note">لو فاكر إن فيه غلط، أو عايز ترجّعه، كلّمنا على واتساب.</p>
+        <a class="go" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/201205988194" target="_blank" rel="noopener">واتساب SENERO · 01205988194</a>
       </div>
     </div>
     <form class="card hide" id="c-setup">
@@ -87,6 +97,7 @@
     </div>
   </section>
   <div class="bar">
+    <button class="mcart" id="b-cart" aria-expanded="false"><span id="mc-l">🧾 الفاتورة</span><b id="mc-t">0.00</b></button>
     <button class="hist" id="b-hist">📄 الفواتير</button>
     <button class="clr" id="b-clear">ⓧ إلغاء <kbd>Esc</kbd></button>
     <button class="pay" id="b-pay">🖨️ ادفع واطبع <kbd>F9</kbd></button>
