@@ -216,7 +216,7 @@
     var i = -1;
     S.cart.forEach(function (c, k) { if (c.id === it.id) i = k; });
     if (i < 0) { S.cart.push({ id: it.id, name: it.name, price: cents(it.price), qty: q }); i = S.cart.length - 1; }
-    else S.cart[i].qty += q;
+    else S.cart[i].qty = Math.round((S.cart[i].qty + q) * 1000) / 1000;
     S.sel = i;
     msg('✓ اتضاف: ' + it.name + ' ' + money(cents(it.price)), 'good');
     renderSales();
@@ -340,7 +340,7 @@
     api.addInvoice({ lines: lines, total: t / 100, paid: p / 100 }).then(function (inv) {
       S.shop.last_no = inv.no; S.last = inv;
       printReceipt(inv);
-      S.cart = []; S.sel = -1; $('paid').value = '';
+      S.cart = []; S.sel = -1; S.pad = ''; renderPad(); $('paid').value = '';
       msg('✓ اتحفظت فاتورة رقم ' + inv.no + (p > t ? ' · الباقي ' + money(p - t) : ''), 'good');
     }).catch(function (e) { msg('✕ ' + errText(e), 'bad'); })
       .then(function () { S.busy = false; renderSales(); focusScan(); });
