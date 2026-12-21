@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://senero-pos.github.io/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
+  <url><loc>https://senero-pos.github.io/mini/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://senero-pos.github.io/manual/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://senero-pos.github.io/tools/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://senero-pos.github.io/tools/qr.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://senero-pos.github.io/tools/percent.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://senero-pos.github.io/tools/vat.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://senero-pos.github.io/tools/barcode.html</loc><lastmod>2026-12-20</lastmod></url>
+</urlset>
