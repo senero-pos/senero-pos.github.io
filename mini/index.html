@@ -14,6 +14,7 @@
 <meta name="keywords" content="برنامج كاشير مجاني, كاشير اونلاين, برنامج نقاط بيع مجاني, برنامج كاشير للكافيهات, برنامج كاشير بالباركود, POS مجاني">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SENERO Mini", "alternateName": "كاشير مجاني من المتصفح", "url": "https://senero-pos.github.io/mini/", "inLanguage": "ar", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Android, أي متصفح", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "برنامج كاشير مجاني بيشتغل من المتصفح: ضيف لحد 30 صنف، بيع بالأزرار أو بقارئ الباركود، واطبع الإيصال على طابعة الكاشير 80 أو 58 مم. دخول بحساب جوجل من غير تسطيب.", "featureList": ["شاشة بيع بالأزرار", "بيع بقارئ الباركود", "لوحة أرقام للكمية", "طباعة إيصال 80 و58 مم", "حساب الباقي للزبون", "حفظ الفواتير آخر 30 يوم"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل SENERO Mini مجاني فعلاً؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، مجاني من غير اشتراك. بيشيل لحد 30 صنف، والفواتير بتتحفظ آخر 30 يوم."}}, {"@type": "Question", "name": "محتاج أسطّب برنامج؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، بيشتغل من متصفح كروم على الكمبيوتر أو الموبايل. بتدخل بحساب جوجل وتبدأ تبيع."}}, {"@type": "Question", "name": "بيطبع على طابعة الكاشير؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، على أي طابعة إيصالات 80 أو 58 مم متوصلة بالجهاز، أو على ورق A4."}}, {"@type": "Question", "name": "ينفع أبيع بالباركود؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، تسجّل باركود الصنف مرة، وبعدها قارئ الباركود بيضيفه في الفاتورة على طول."}}]}]}</script>
 <link rel="stylesheet" href="mini.css">
+<link rel="stylesheet" href="mini-smart.css">
 </head>
 <body>
 <header class="top">
@@ -22,7 +23,9 @@
     <button role="tab" data-tab="sales" aria-selected="true">🧾 البيع</button>
     <button role="tab" data-tab="items" aria-selected="false">🍔 أصنافي</button>
     <button role="tab" data-tab="shop" aria-selected="false">⚙️ بيانات المحل</button>
+    <button role="tab" data-tab="hours" aria-selected="false" class="hide" id="tab-hours">✦ <span class="long">كل صنف </span>بالساعة</button>
   </nav>
+  <span class="wx hide" id="sm-weather-chip"></span>
   <span class="who hide" id="who"></span>
   <button class="out hide" id="logout">خروج</button>
   <a class="up" href="https://senero-pos.github.io/" target="_blank" rel="noopener">⭐ <span class="long">عايز ترابيزات ودليفري وتقارير؟ </span>جرّب SENERO <small>14 وردية ببلاش</small></a>
@@ -74,6 +77,7 @@
     <div class="bc"><span class="ic" aria-hidden="true">▮▯▮▮▯▮</span>
       <input id="scan" autocomplete="off" placeholder="امسح الباركود أو اكتب اسم الصنف" aria-label="باركود أو اسم الصنف"></div>
     <div class="msg" id="msg">جاهز للبيع</div>
+    <div class="sm-ask hide" id="sm-ask"></div>
     <div class="groups" id="groups"></div>
     <div class="grid" id="grid"></div>
     <div class="foot"><span>☁️ محفوظ على حسابك · الفواتير آخر 30 يوم</span><span id="count"></span></div>
@@ -158,6 +162,22 @@
   </div>
 </main>
 
+<!-- SENERO الذكي: كل صنف بالساعة -->
+<main class="hours hide" id="v-hours">
+  <div class="card">
+    <div class="ch"><span>✦ كل صنف بيتباع كام في كل ساعة <small id="sm-h-sub"></small></span></div>
+    <div class="sm-tools">
+      <select class="in" id="sm-h-period"><option value="7">آخر 7 أيام</option><option value="14">آخر 14 يوم</option><option value="28" selected>آخر 4 أسابيع</option></select>
+      <select class="in" id="sm-h-day"><option value="-1">كل الأيام</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option></select>
+      <button type="button" id="sm-h-reload">تحديث</button>
+      <span class="note">كل ما المربع برتقاني أكتر = بيع أكتر. اليوم بيبدأ 5 الصبح.</span>
+    </div>
+    <div id="sm-h-table"></div>
+    <ul class="sm-notes" id="sm-h-notes"></ul>
+  </div>
+  <div class="card"><div class="bd" id="sm-who"></div></div>
+</main>
+
 <dialog id="d-hist"><div class="ch">فواتير آخر 30 يوم <button class="out" id="d-close" style="color:#fff">إغلاق ✕</button></div>
   <div class="bd"><table class="inv-list"><thead><tr><th>رقم</th><th>الوقت</th><th>المبلغ</th><th></th></tr></thead><tbody id="h-rows"></tbody></table></div></dialog>
 
@@ -165,6 +185,7 @@
 <div class="toast hide" id="toast" role="status"></div>
 
 <script src="supabase.js"></script>
+<script src="mini-smart.js"></script>
 <script src="mini.js"></script>
 </body>
 </html>

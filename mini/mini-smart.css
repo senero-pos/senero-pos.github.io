@@ -1,0 +1,41 @@
+/* SENERO Mini الذكي (بيظهر بس لما يتشغّل) */
+.wx{background:#312e81;color:#e0e7ff;border:2px solid #7c3aed;border-radius:99px;padding:2px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+.sm-card .ch{background:#4c1d95}
+.sm-master{width:100%;margin-top:10px;padding:12px;font-weight:800;font-size:19px;background:#e5e7eb;color:#333}
+.sm-master[aria-pressed=true]{background:var(--green);color:#fff}
+.sm-parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.sm-parts button{padding:10px 6px;font-weight:700;font-size:15px;background:#e5e7eb;color:#333}
+.sm-parts button[aria-pressed=true]{background:#155e75;color:#fff}
+.sm-parts button:disabled{opacity:.55;cursor:default}
+.sm-ask{background:#1e1b4b;color:#fff;padding:8px 10px 6px;border-inline-start:5px solid #8b5cf6;flex:none}
+.sm-ask-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sm-ask-h b{font-size:19px}.sm-ask-h span{color:#c4b5fd;font-size:14px}
+.sm-ask-k{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sm-ask-k button{color:#fff;padding:6px 2px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.sm-ask-k i{font-style:normal;font-size:28px}
+.sm-ask-bar{height:4px;background:#312e81;margin-top:6px}.sm-ask-bar i{display:block;height:100%;width:100%;background:#a78bfa;margin-inline-start:auto}
+.hours{flex:1;display:grid;grid-template-columns:1fr 340px;gap:8px;padding:8px;min-height:0;overflow:auto}
+.hours .card{max-width:none;box-shadow:none;display:flex;flex-direction:column;min-height:0}
+.sm-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 12px;background:#f1f5f9}
+.sm-tools select{width:auto;font-size:16px}
+.sm-tools button{background:var(--slate);color:#fff;padding:6px 14px;font-weight:700}
+#sm-h-table{overflow:auto;flex:1;padding:4px 8px}
+.sm-heat{border-spacing:2px;font-size:15px;padding:0}
+.sm-heat th{background:#fff;font-size:13px;color:#475569;text-align:center;padding:4px 2px;white-space:nowrap}
+.sm-heat tbody th{text-align:right;font-size:15px;color:#111;padding:6px 8px;cursor:pointer;position:sticky;right:0;background:#fff}
+.sm-heat td{background:#f1f5f9;text-align:center;font-weight:800;padding:6px 2px;min-width:38px}
+.sm-heat td.tot{background:#e2e8f0;color:#111}
+.sm-heat tr.on th{background:#7c3aed;color:#fff}
+.sm-notes{margin:6px 12px 12px;padding:8px 14px 8px 8px;background:#f5f3ff;border-inline-start:5px solid #8b5cf6;list-style:none}
+.sm-notes:empty{display:none}.sm-notes li{font-weight:700;padding:2px 0}.sm-notes li:before{content:"💡 "}
+.sm-who-h{font-weight:800;font-size:18px;margin-bottom:10px}
+.sm-bar{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:8px;margin-bottom:10px;font-weight:700}
+.sm-bar i{display:block;height:14px;background:#e5e7eb}.sm-bar b{display:block;height:100%}
+.sm-bar em{font-style:normal;font-weight:900;text-align:left}
+@media (max-width:820px){
+  .wx{font-size:13px;padding:1px 10px}
+  .hours{grid-template-columns:1fr;flex:none}
+  .sm-ask-k{grid-template-columns:repeat(3,1fr)}
+  #tab-hours .long{display:none}
+}
+.page .card .sm-card{flex:none;border-top:8px solid var(--bg)}

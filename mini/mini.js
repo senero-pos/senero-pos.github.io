@@ -171,6 +171,7 @@
 
   /* ---------- التطبيق ---------- */
   function startApp() {
+    if (window.__smart) window.__smart.start();
     show($('v-login'), false); show($('tabs'), true); show($('who'), true); show($('logout'), true);
     $('who').textContent = '👤 ' + S.shop.shop_name + (DEMO ? ' (تجربة)' : '');
     renderAll(); tab('sales');
@@ -179,6 +180,7 @@
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name); });
     document.body.classList.toggle('on-sales', name === 'sales'); if (name !== 'sales') document.body.classList.remove('cart-open');
     show($('v-sales'), name === 'sales'); show($('v-items'), name === 'items'); show($('v-shop'), name === 'shop');
+    show($('v-hours'), name === 'hours'); if (name === 'hours' && window.__smart) window.__smart.openHours();
     if (name === 'sales') { renderSales(); focusScan(); }
     if (name === 'items') { renderItems(); }
     if (name === 'shop') { fillShop(); }
@@ -366,6 +368,7 @@
       printReceipt(inv);
       S.cart = []; S.sel = -1; S.pad = ''; renderPad(); $('paid').value = ''; document.body.classList.remove('cart-open');
       msg('✓ اتحفظت فاتورة رقم ' + inv.no + (p > t ? ' · الباقي ' + money(p - t) : ''), 'good');
+      if (window.__smart) window.__smart.afterPay(inv);
     }).catch(function (e) { msg('✕ ' + errText(e), 'bad'); })
       .then(function () { S.busy = false; renderSales(); focusScan(); });
   }
@@ -523,6 +526,6 @@
   function tick() { $('clock').textContent = fmtTime(new Date()); }
   tick(); setInterval(tick, 20000);
 
-  window.__mini = { S: S, api: api, tab: tab };
+  window.__mini = { S: S, api: api, tab: tab, sb: DEMO ? null : sb, uid: function () { return uid; } };
   boot();
 })();
